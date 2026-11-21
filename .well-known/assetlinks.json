@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.frtgltkn4925_rgb.bireyselcuz",
+        "sha256_cert_fingerprints": ["A6:D9:70:BE:6F:60:D2:DC:CB:18:46:40:71:15:DF:28:25:9B:2B:68:13:9B:83:4F:E1:93:65:0A:7A:70:8D:C9"]
+      }
+    }]
