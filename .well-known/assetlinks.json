@@ -1,8 +1,17 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.frtgltkn4925_rgb.bireyselcuz",
-        "sha256_cert_fingerprints": ["A6:D9:70:BE:6F:60:D2:DC:CB:18:46:40:71:15:DF:28:25:9B:2B:68:13:9B:83:4F:E1:93:65:0A:7A:70:8D:C9"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.frtgltkn4925_rgb.bireyselcuz",
+      "sha256_cert_fingerprints": [
+        "A6:D9:70:BE:6F:60:D2:DC:CB:18:46:40:71:15:DF:28:25:9B:2B:68:13:9B:83:4F:E1:93:65:0A:7A:70:8D:C9",
+        "1E:A5:59:2D:53:7B:AD:EA:0F:21:06:4C:A2:7C:54:4F:73:B0:F4:34:4F:67:50:77:6A:C5:66:FB:5A:26:08:BF",
+        "28:14:5B:69:0F:F4:36:7B:9B:C0:0F:87:47:89:0B:3D:AA:7E:F3:D1:BF:76:EA:A4:88:CE:E1:06:9E:67:02:7A",
+        "7F:4A:D4:79:DC:DB:BF:B4:A9:A2:0F:4F:ED:13:D0:E5:28:71:B5:02:9F:DB:BB:99:3D:B7:F0:BC:4E:1E:9E:68"
+      ]
+    }
+  }
+]
