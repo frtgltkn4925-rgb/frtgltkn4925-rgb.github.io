@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0f2629">
+<title>Akıl Odaları</title>
+<style>
+/* VOICE: gece yarısı kurtarma operasyonu; gergin ama sıcak, çocuk dostu
+   IDEA: kurtarma ekibinin el telsizi ve kilit paneli; her soru bir kapının şifresi
+   PICTURE: katmanlı gece sahneleri (kule, sel, mağara, teleferik) + ekip portreleri
+   COLOUR and TYPE: petrol yeşili gece, kurtarma turuncusu, reflektör sarısı çizgi; Rubik
+   LAYOUT: tek sütun telefon oyunu, büyük tuş takımı, alt kısımda baş parmak alanı */
+:root{color-scheme:dark;--bg:#0f2629;--bg2:#0b1d20;--p:#173a3d;--p2:#1f4a4e;--ink:#f4efe4;--mut:#a9c3bd;--acc:#ff6b2c;--acc2:#ffcf4a;--ok:#5bd69c;--bad:#ff5d6c;--sea:#7cc7b2}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 70% at 50% 0%,#17393c 0%,var(--bg) 55%,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding:14px 16px 28px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border-radius:16px;background:var(--acc);color:#1b0c04;font-weight:700;font-size:17px;box-shadow:0 4px 0 #b8441a;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8441a}
+.btn.gh{background:var(--p2);color:var(--ink);box-shadow:0 4px 0 #0c2427}
+.btn.sm{min-height:44px;font-size:15px;padding:8px 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top .t{flex:1;font-weight:600;font-size:15px;color:var(--mut)}
+.ib{width:44px;height:44px;border-radius:14px;background:var(--p);display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px}
+.card{background:var(--p);border-radius:20px;padding:16px;border:1px solid #ffffff10}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#ffffff14;color:var(--sea)}
+.mut{color:var(--mut)}
+small{font-size:13px;color:var(--mut)}
+/* home */
+.hero{position:relative;border-radius:24px;overflow:hidden;margin-bottom:16px}
+.hero svg{display:block;width:100%;height:auto}
+.title{font-size:46px;font-weight:800;letter-spacing:-.5px;margin-top:4px}
+.title b{color:var(--acc)}
+.sub{color:var(--sea);font-weight:600;margin:4px 0 16px}
+.stack{display:grid;gap:10px}
+.rank{display:flex;align-items:center;gap:12px;margin-top:16px}
+.rank .n{font-size:22px;font-weight:700}
+.bar{height:10px;border-radius:9px;background:#00000040;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:9px}
+/* team */
+.tm{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
+.av{width:100%;height:auto;display:block;border-radius:50%}
+.tm h3{font-size:20px}.tm p{margin:4px 0 8px;font-size:15px;color:var(--mut)}
+.crew{display:flex;justify-content:center;gap:6px;margin:-38px 0 6px;position:relative}
+.crew div{width:74px;border-radius:50%;border:3px solid var(--bg);background:var(--bg)}
+/* map */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#00000030;padding:5px;border-radius:16px;margin-bottom:14px}
+.tabs button{min-height:44px;border-radius:12px;font-weight:700;color:var(--mut)}
+.tabs button.on{background:var(--acc);color:#1b0c04}
+.season{margin:2px 0 14px}.season h2{font-size:30px}
+.unit{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;text-align:left;width:100%;background:var(--p);border-radius:18px;padding:12px;margin-bottom:10px;border:1px solid #ffffff0d}
+.unit .no{width:52px;height:52px;border-radius:14px;background:var(--p2);display:grid;place-items:center;font-weight:800;font-size:19px}
+.unit.done .no{background:var(--ok);color:#06261a}
+.unit.lock{opacity:.5}
+.unit h3{font-size:17px}.unit .ds{font-size:13px;color:var(--mut);margin-top:2px}
+.dots{display:flex;gap:4px;margin-top:7px}.dots i{width:16px;height:6px;border-radius:4px;background:#ffffff1c}.dots i.s1{background:var(--sea)}.dots i.s2{background:var(--acc2)}.dots i.s3{background:var(--acc)}
+/* unit */
+.scene{border-radius:22px;overflow:hidden;margin-bottom:12px;position:relative}
+.scene svg{display:block;width:100%;height:auto}
+.scene .lbl{position:absolute;left:14px;bottom:12px;right:14px}
+.scene .lbl h2{font-size:28px;text-shadow:0 2px 12px #000a}
+.say{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;margin:12px 0}
+.say .bub{background:var(--p);border-radius:4px 18px 18px 18px;padding:12px 14px;font-size:16px}
+.say .who{font-weight:700;color:var(--acc2);font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.lv button{background:var(--p);border-radius:16px;padding:12px 8px;min-height:92px;display:grid;gap:4px;justify-items:center;align-content:center;border:1px solid #ffffff10}
+.lv button b{font-size:22px}.lv button span{font-size:12.5px;color:var(--mut);line-height:1.2;text-align:center}
+.lv button.lock{opacity:.4}
+.lv button.fin{background:linear-gradient(160deg,#5a2414,var(--p))}
+.st{color:var(--acc2);font-size:14px;letter-spacing:2px}
+.speak{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--sea);min-height:32px}
+.speak svg{width:18px;height:18px}
+/* play */
+.hud{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.hud .t{flex:1;font-weight:700}
+.hearts{display:flex;gap:3px}.hearts svg{width:22px;height:22px}
+.timer{margin:4px 0 10px}
+.timer .lb{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:4px}
+.timer .bar{height:12px}
+.timer .bar>i{transition:width .1s linear}
+.timer.low .bar>i{background:var(--bad)}
+.mini{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}
+.mini .a{width:38px;flex:none}
+.q{background:#f4efe4;color:#14262a;border-radius:20px;padding:18px 16px 16px;font-size:20px;line-height:1.45;min-height:120px;position:relative;box-shadow:0 6px 0 #c9c1b0}
+.q .tag{font-size:12px;font-weight:700;color:#7b6e57;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.q .speak{color:#0f6b5e}
+.q b{color:#b13d0e}
+.q small{color:#6b6556;font-size:14px}
+.q table{border-collapse:collapse;margin:8px 0;font-size:16px;width:100%}
+.q th,.q td{border:1px solid #cfc6b4;padding:5px 8px;text-align:left}.q td:last-child{text-align:right}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px;font-size:.92em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.ov{text-decoration:overline}
+.rad{border-top:2px solid currentColor;padding:0 2px}
+.bars{display:grid;gap:6px;margin:8px 0}.bars div{display:grid;grid-template-columns:78px 1fr 44px;gap:8px;align-items:center;font-size:15px}.bars i{display:block;height:16px;background:#ff6b2c;border-radius:4px}
+.ans{margin:16px 0 10px;display:flex;align-items:center;gap:10px}
+.ans .in{flex:1;min-height:58px;border-radius:16px;background:#0a1b1d;border:2px solid var(--p2);display:flex;align-items:center;padding:0 16px;font-size:26px;font-weight:700;letter-spacing:1px}
+.ans .in.e{color:#ffffff44;font-size:17px;font-weight:500;letter-spacing:0}
+.ans .in.sh{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kp button{min-height:56px;border-radius:14px;background:var(--p2);font-size:24px;font-weight:600;box-shadow:0 3px 0 #0b2326}
+.kp button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b2326}
+.kp .op{background:#2a5a5e;font-size:20px}
+.kp .go{grid-column:span 2;background:var(--acc);color:#1b0c04;font-size:18px;font-weight:700;box-shadow:0 3px 0 #b8441a}
+.mc{display:grid;gap:10px;margin-top:16px}
+.mc button{min-height:58px;border-radius:16px;background:var(--p2);font-size:19px;font-weight:600;padding:8px 14px;text-align:left;display:flex;align-items:center;gap:12px;box-shadow:0 3px 0 #0b2326}
+.mc button i{font-style:normal;width:30px;height:30px;border-radius:9px;background:#ffffff18;display:grid;place-items:center;font-size:14px;flex:none}
+.mc button.ok{background:var(--ok);color:#06261a}.mc button.no{background:var(--bad);color:#2a0508}
+.tools{display:flex;justify-content:space-between;margin-top:12px}
+.fb{position:fixed;left:0;right:0;bottom:0;padding:18px 16px 22px;border-radius:24px 24px 0 0;max-width:560px;margin:0 auto;animation:up .22s ease-out;z-index:5}
+.fb.ok{background:#14432f}.fb.no{background:#4a1a20}
+.fb h3{font-size:22px;margin-bottom:4px}.fb p{margin:0 0 12px}
+@keyframes up{from{transform:translateY(100%)}}
+.hint{background:#ffcf4a1a;border:1px dashed var(--acc2);border-radius:14px;padding:10px 12px;font-size:15px;margin-top:10px}
+.sheet{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:6}
+.sheet>div{background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:20px 16px 24px;animation:up .25s}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.rules div{background:var(--p);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--mut)}
+.rules b{display:block;font-size:20px;color:var(--ink)}
+.res{text-align:center;padding-top:10px}
+.stamp{display:inline-block;font-size:30px;font-weight:800;padding:8px 18px;border:4px solid currentColor;border-radius:14px;transform:rotate(-4deg);margin:10px 0}
+.stamp.ok{color:var(--ok)}.stamp.no{color:var(--bad)}
+.bigst{font-size:46px;letter-spacing:6px;color:var(--acc2);margin:6px 0}
+.bigst .off{color:#ffffff22}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.kv div{background:var(--p);border-radius:14px;padding:10px;font-size:13px;color:var(--mut)}.kv b{display:block;font-size:22px;color:var(--ink)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff12}
+.set p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.sw{width:56px;height:32px;border-radius:99px;background:#ffffff22;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:28px}
+input.nm{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--p2);background:#0a1b1d;color:var(--ink);font:600 17px Rubik,sans-serif;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+/*GEN-START*/
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const r6=x=>Math.round(x*1e6)/1e6;
+const fmt=n=>typeof n!=='number'?String(n):r6(n).toLocaleString('tr-TR',{maximumFractionDigits:6}).replace('-','−');
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function FS(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;if(d===1)return fmt(n);return(n<0?'−':'')+F(Math.abs(n),d)}
+const M=(w,n,d)=>`${w}${F(n,d)}`;
+const P=(x)=>x<0?`(${fmt(x)})`:fmt(x);
+const SG=v=>v<0?`− ${Math.abs(v)}`:`+ ${v}`;
+const SQ=n=>`√<span class="rad">${fmt(n)}</span>`;
+const sup=(b,e)=>`${b}<sup>${typeof e==='number'?fmt(e):e}</sup>`;
+const NUM=(q,v)=>({q,ans:{t:'num',v:r6(v)}});
+const FR=(q,n,d)=>({q,ans:{t:'frac',n,d}});
+function MC(q,a,ds){a=String(a);const o=[];for(const x of ds){const s=String(x);if(s!==a&&!o.includes(s))o.push(s);if(o.length===3)break}return{q,ans:{t:'mc',a,opts:shuf([a,...o])}}}
+const PL=['birler','onlar','yüzler','binler','on binler','yüz binler','milyonlar','on milyonlar','yüz milyonlar'];
+const BIR=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],ON=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
+function tr3(n){const y=Math.floor(n/100),o=Math.floor(n%100/10),b=n%10;let s='';if(y)s+=(y>1?BIR[y]+' ':'')+'yüz ';if(o)s+=ON[o]+' ';if(b)s+=BIR[b]+' ';return s.trim()}
+function numTr(n){if(n===0)return'sıfır';if(n<0)return'eksi '+numTr(-n);const u=['','bin','milyon','milyar'];const p=[];let i=0;while(n>0){const c=n%1000;if(c)p.unshift(i===1&&c===1?'bin':tr3(c)+(u[i]?' '+u[i]:''));n=Math.floor(n/1000);i++}return p.join(' ')}
+function notDiv(k,lo,hi){let n;do{n=R(lo,hi)}while(n%k===0);return n}
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const cop=(lo,hi)=>{let x,y;do{x=R(lo,hi);y=R(lo,hi)}while(x===y||gcd(x,y)!==1);return[x,y]};
+const tbl=(h,rows)=>`<table><tr><th>${h[0]}</th><th>${h[1]}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td></tr>`).join('')}</table>`;
+const G={};
+/* ---------- 5. SINIF ---------- */
+G.u51=[
+ d=>{const n=R(1000,d<4?99999:999999);return NUM(`«${numTr(n)}» sayısını rakamlarla yazınız.`,n)},
+ d=>{const len=Math.min(9,4+Math.floor(d/2));let s=String(R(1,9));for(let i=1;i<len;i++)s+=R(0,9);const ds=s.split('').reverse();let p=R(0,len-1);for(let t=0;t<30&&ds[p]==='0';t++)p=R(0,len-1);if(ds[p]==='0')ds[p]='6';const n=+ds.slice().reverse().join('');return NUM(`<b>${fmt(n)}</b> sayısında <u>${PL[p]}</u> basamağındaki rakamın basamak değeri kaçtır?`,(+ds[p])*10**p)},
+ d=>{const k=d<4?1:d<7?2:3,u=10**k;const n=R(u*3,u*(d<7?99:999));return NUM(`<b>${fmt(n)}</b> sayısını en yakın <u>${['onluğa','yüzlüğe','binliğe'][k-1]}</u> yuvarlayınız.`,Math.round(n/u)*u)},
+ d=>{const cnt=d<6?4:5;const ds=[];while(ds.length<cnt){const x=R(0,9);if(!ds.includes(x))ds.push(x)}if(!ds.includes(0)&&d>4)ds[R(1,cnt-1)]=0;const desc=ds.slice().sort((a,b)=>b-a),asc=ds.slice().sort((a,b)=>a-b);const big=+desc.join('');let sm;if(asc[0]===0){const i=asc.findIndex(x=>x>0);sm=+[asc[i],...asc.filter((_,j)=>j!==i)].join('')}else sm=+asc.join('');const L=ds.join(', ');const m=d>7?2:R(0,1);const s=`${L} rakamlarını birer kez kullanarak yazılabilecek`;if(m===0)return NUM(`${s} <b>en büyük</b> ${cnt} basamaklı sayı kaçtır?`,big);if(m===1)return NUM(`${s} <b>en küçük</b> ${cnt} basamaklı sayı kaçtır?`,sm);return NUM(`${s} en büyük ve en küçük ${cnt} basamaklı sayıların <b>farkı</b> kaçtır?`,big-sm)},
+ d=>{const u=pick([10,100]);const t=R(5,90)*u;const big=Math.random()<.5;return NUM(`En yakın ${u===10?'onluğa':'yüzlüğe'} yuvarlandığında <b>${fmt(t)}</b> olan <b>en ${big?'büyük':'küçük'}</b> doğal sayı kaçtır?`,big?t+u/2-1:t-u/2)}
+];
+G.u52=[
+ d=>{const m=10**(2+Math.floor(d/3));const a=R(m/10,m),b=R(m/10,m);return NUM(`${fmt(a)} + ${fmt(b)} = ?`,a+b)},
+ d=>{const m=10**(2+Math.floor(d/3));let a=R(m/10,m),b=R(m/10,m);if(a<b)[a,b]=[b,a];return NUM(`${fmt(a)} − ${fmt(b)} = ?`,a-b)},
+ d=>{const a=R(1000,9999),s=a+R(1000,9999);return NUM(`<b>?</b> + ${fmt(a)} = ${fmt(s)}<br><small>? yerine hangi sayı gelmelidir?</small>`,s-a)},
+ d=>{const a=R(1001,9999),b=R(1001,9999);return NUM(`${fmt(a)} + ${fmt(b)} toplamını, sayıları <b>en yakın bine</b> yuvarlayarak tahmin ediniz.`,Math.round(a/1000)*1000+Math.round(b/1000)*1000)},
+ d=>{const p=R(6,9)*1000+R(0,9)*100,a=R(1,3)*1000+R(1,9)*100,b=R(1,2)*1000+R(0,9)*10;return NUM(`Kurtarma ekibinin deposunda ${fmt(p)} litre içme suyu vardı. Birinci bölgeye ${fmt(a)} litre, ikinci bölgeye ${fmt(b)} litre gönderildi. Depoda kaç litre su kaldı?`,p-a-b)},
+ d=>{const t=R(8000,30000),o=R(1000,Math.floor(t/3)),g=R(500,4000);return NUM(`Bir kütüphanede ${fmt(t)} kitap var. Bunlardan ${fmt(o)} tanesi ödünç verildi, ardından ${fmt(g)} yeni kitap bağışlandı. Kütüphanede şimdi kaç kitap var?`,t-o+g)}
+];
+G.u53=[
+ d=>{const a=R(12,d<5?60:99),b=R(d<4?3:12,d<4?9:d<7?60:300);return NUM(`${fmt(a)} × ${fmt(b)} = ?`,a*b)},
+ d=>{const a=R(12,999),k=pick([10,100,1000]);return NUM(`${fmt(a)} × ${fmt(k)} = ?`,a*k)},
+ d=>{const b=R(3,d<5?9:24),q=R(d<5?12:20,d<7?120:450);return NUM(`${fmt(b*q)} ÷ ${b} = ?`,q)},
+ d=>{const b=R(3,12),q=R(10,99),r=R(1,b-1);return NUM(`${fmt(b*q+r)} ÷ ${b} işleminde <b>kalan</b> kaçtır?`,r)},
+ d=>{const c=pick([25,30,40,45,50]),n=c*R(3,9)+R(1,c-1);return NUM(`${n} kişi, ${c} kişilik otobüslerle güvenli bölgeye taşınacak. <b>En az</b> kaç otobüs gerekir?`,Math.ceil(n/c))},
+ d=>{const k=R(12,48),b=R(6,15),p=R(3,9);return NUM(`Bir yardım kolisinde ${b} şişe su var. ${k} koli hazırlandı. Bir şişe su ${p} TL olduğuna göre kolilerdeki suların toplam değeri kaç TL'dir?`,k*b*p)}
+];
+G.u54=[
+ d=>{const a=R(2,20),b=R(2,9),c=R(2,9);return NUM(`${a} + ${b} × ${c} = ?`,a+b*c)},
+ d=>{const a=R(2,20),b=R(2,9),c=R(2,9);return NUM(`(${a} + ${b}) × ${c} = ?`,(a+b)*c)},
+ d=>{const s=R(1,30),k=R(2,d<5?9:25),dec=Math.random()<.4;const t=i=>dec?s+k*6-i*k:s+i*k;return NUM(`${[0,1,2,3].map(t).join(', ')}, <b>?</b><br><small>Örüntünün bir sonraki terimi kaçtır?</small>`,t(4))},
+ d=>{const s=R(2,40),k=R(3,15),h=R(1,3);const seq=[0,1,2,3,4].map(i=>s+i*k);const shown=seq.map((v,i)=>i===h?'<b>?</b>':v);return NUM(`${shown.join(', ')}<br><small>Örüntüde ? yerine hangi sayı gelmelidir?</small>`,seq[h])},
+ d=>{const f=R(3,8),k=R(2,6),n=R(8,20);return NUM(`Bir örüntünün 1. adımında ${f} kare var ve her adımda ${k} kare ekleniyor. ${n}. adımda kaç kare olur?`,f+(n-1)*k)},
+ d=>{const a=R(2,9),b=R(2,9),c=R(2,9),e=R(2,6);return NUM(`${a} × ${c} − ${b*e} ÷ ${e} + ${b} = ?`,a*c)},
+ d=>{let v=R(1,10),dl=R(1,3);const seq=[v];for(let i=0;i<4;i++){v+=dl;dl++;seq.push(v)}return NUM(`${seq.slice(0,4).join(', ')}, <b>?</b><br><small>Ardışık terimler arasındaki fark birer artıyor. Sıradaki terim kaçtır?</small>`,seq[4])}
+];
+G.u55=[
+ d=>{const b=R(2,9),a=R(1,b-1),k=R(2,d<5?5:12);return NUM(`${F(a,b)} = ${F('?',b*k)}<br><small>Eşitliğin sağlanması için ? yerine hangi sayı gelmelidir?</small>`,a*k)},
+ d=>{const b=R(2,9),a=R(1,b-1),k=R(2,9);return NUM(`${F(a,b)} = ${F(a*k,'?')}<br><small>? kaçtır?</small>`,b*k)},
+ d=>{const mode=d<4?0:d<7?1:2;const fr=[];const den=R(5,12),num=R(3,9);let g=0;while(fr.length<4&&g++<300){let n,q;if(mode===0){q=den;n=R(1,2*den)}else if(mode===1){n=num;q=R(2,15)}else{q=R(2,12);n=R(1,2*q)}if(!fr.some(f=>f[0]*q===n*f[1]))fr.push([n,q])}const big=Math.random()<.6;const best=fr.reduce((m,f)=>(big?f[0]/f[1]>m[0]/m[1]:f[0]/f[1]<m[0]/m[1])?f:m);return MC(`Aşağıdaki kesirlerden hangisi <b>en ${big?'büyüktür':'küçüktür'}</b>?`,F(best[0],best[1]),fr.filter(f=>f!==best).map(f=>F(f[0],f[1])))},
+ d=>{const b=R(2,9),w=R(1,d<6?4:9),r=R(1,b-1);return FR(`${M(w,r,b)} tam sayılı kesrini bileşik kesir olarak yazınız.<br><small>Örnek yazım: 7/3</small>`,w*b+r,b)},
+ d=>{const b=R(3,9),w=R(1,d<6?4:9),r=R(1,b-1);return MC(`${F(w*b+r,b)} bileşik kesrinin tam sayılı kesir gösterimi hangisidir?`,M(w,r,b),[M(w+1,r,b),M(w>1?w-1:w+2,r,b),M(w,b-r,b),M(w+1,b-r,b),M(w,r,b+1)])}
+];
+G.u56=[
+ d=>{const b=R(5,15),a=R(1,b-2),c=R(1,b-1-a);return FR(`${F(a,b)} + ${F(c,b)} = ?`,a+c,b)},
+ d=>{const b=R(5,15),x=R(2,b-1),y=R(1,x-1);return FR(`${F(x,b)} − ${F(y,b)} = ?`,x-y,b)},
+ d=>{const b=pick([2,3,4,5,6,8,10]),a=R(1,b-1),m=R(d<5?3:6,d<5?12:40);return NUM(`${fmt(b*m)} sayısının ${F(a,b)} kadarı kaçtır?`,a*m)},
+ d=>{const b=R(6,12),a=R(1,b-3),c=R(1,b-1-a);return FR(`Bir pastanın ${F(a,b)} kadarını Ali, ${F(c,b)} kadarını Ece yedi. Pastanın kaçta kaçı kaldı?`,b-a-c,b)},
+ d=>{const b=pick([3,4,5,6,8]),a=R(1,b-1),m=R(3,25);return NUM(`Bir yardım tırındaki battaniyelerin ${F(a,b)} kadarı ${a*m} tanedir. Tırda toplam kaç battaniye vardır?`,b*m)}
+];
+G.u57=[
+ d=>{const den=pick(d<4?[10]:d<7?[10,100]:[100,1000]);const n=R(1,den-1);return NUM(`${F(n,den)} kesrinin ondalık gösterimini yazınız.<br><small>Virgül için , tuşunu kullanın.</small>`,n/den)},
+ d=>{const w=R(1,99),a=R(0,9),b=R(1,9),c=R(0,9);const k=R(0,2);const nm=['onda birler','yüzde birler','binde birler'];return NUM(`<b>${w},${a}${b}${c}</b> sayısında <u>${nm[k]}</u> basamağındaki rakam kaçtır?`,[a,b,c][k])},
+ d=>{const xs=new Set();while(xs.size<4)xs.add(r6(R(1,9)/10+(d>3?R(0,9)/100:0)+(d>6?R(0,9)/1000:0)));const arr=[...xs];const mx=Math.max(...arr);return MC(`Hangisi <b>en büyüktür</b>?`,fmt(mx),arr.filter(x=>x!==mx).map(fmt))},
+ d=>{const p=pick(d<5?[10,20,25,50]:[5,15,30,40,60,75]);const T=R(2,d<6?20:60)*(100/gcd(p,100));return NUM(`${fmt(T)} sayısının <b>%${p}</b> kadarı kaçtır?`,T*p/100)},
+ d=>{const p=pick([10,20,25,50,75,40,60]);return FR(`<b>%${p}</b> ifadesini kesir olarak yazınız.<br><small>Örnek yazım: 3/4</small>`,p,100)},
+ d=>{const x=R(11,99)/10,y=R(101,999)/100;return Math.random()<.5?NUM(`${fmt(x)} + ${fmt(y)} = ?`,x+y):NUM(`${fmt(Math.max(x,y))} − ${fmt(Math.min(x,y))} = ?`,Math.abs(x-y))}
+];
+G.u58=[
+ d=>{const t=R(0,3);const a=t===0?R(5,85):t===1?90:t===2?R(95,175):180;const nm=['Dar açı','Dik açı','Geniş açı','Doğru açı'];return MC(`Ölçüsü <b>${a}°</b> olan açı hangi türdendir?`,nm[t],nm.filter((_,i)=>i!==t))},
+ d=>{const h=R(1,5);return NUM(`Saat tam <b>${h}.00</b> olduğunda akrep ile yelkovan arasındaki küçük açı kaç derecedir?`,30*h)},
+ d=>{const x=R(25,100),y=R(20,150-x);return NUM(`Bir üçgenin iki iç açısının ölçüleri ${x}° ve ${y}° ise üçüncü açının ölçüsü kaç derecedir?`,180-x-y)},
+ d=>{const x=R(20,70);return NUM(`Bir dik üçgenin dar açılarından biri ${x}° ise diğer dar açısı kaç derecedir?`,90-x)},
+ d=>{const a=R(60,120),b=R(60,120),c=R(50,110);const e=360-a-b-c;if(e<30||e>170)return NUM(`Bir dörtgenin üç iç açısı 90°, 95° ve 80° ise dördüncü açısı kaç derecedir?`,95);return NUM(`Bir dörtgenin üç iç açısı ${a}°, ${b}° ve ${c}° ise dördüncü açısı kaç derecedir?`,e)},
+ d=>{const x=2*R(10,70);return NUM(`Bir ikizkenar üçgenin tepe açısı ${x}° ise taban açılarından biri kaç derecedir?`,(180-x)/2)}
+];
+G.u59=[
+ d=>{const a=R(3,d<5?15:40),b=R(2,a-1);return NUM(`Kısa kenarı ${b} cm, uzun kenarı ${a} cm olan dikdörtgenin <b>alanı</b> kaç cm²'dir?`,a*b)},
+ d=>{const a=R(3,d<5?15:40),b=R(2,a-1);return NUM(`Kısa kenarı ${b} cm, uzun kenarı ${a} cm olan dikdörtgenin <b>çevresi</b> kaç cm'dir?`,2*(a+b))},
+ d=>{const m=R(2,40),c=R(1,99);return NUM(`${m} m ${c} cm kaç santimetredir?`,m*100+c)},
+ d=>{const k=R(1,9),m=R(10,999);return NUM(`Bir kurtarma aracı ${k} km ${m} m yol aldı. Bu kaç metredir?`,k*1000+m)},
+ d=>{const k=R(3,20);return NUM(`Çevresi ${4*k} cm olan bir karenin alanı kaç cm²'dir?`,k*k)},
+ d=>{const b=R(3,9),a=b+R(1,8);return NUM(`Çevresi ${2*(a+b)} cm olan bir dikdörtgenin kısa kenarı ${b} cm ise alanı kaç cm²'dir?`,a*b)}
+];
+G.u510=[
+ d=>{const nm=shuf(['Pazartesi','Salı','Çarşamba','Perşembe','Cuma']).slice(0,4);const v=nm.map(()=>R(12,99));return NUM(`Bir kurtarma merkezine gelen çağrı sayıları:${tbl(['Gün','Çağrı'],nm.map((n,i)=>[n,v[i]]))}Dört günde toplam kaç çağrı gelmiştir?`,v.reduce((a,b)=>a+b,0))},
+ d=>{const nm=['Kitap','Oyuncak','Kıyafet','Battaniye'];const v=nm.map(()=>R(5,40)*5);return NUM(`Bir yardım kampanyasında toplanan eşya sayıları:${tbl(['Eşya','Adet'],nm.map((n,i)=>[n,v[i]]))}En çok toplanan eşya ile en az toplanan eşyanın sayıları arasındaki fark kaçtır?`,Math.max(...v)-Math.min(...v))},
+ d=>{const nm=['5/A','5/B','5/C','5/D'];const v=[];while(v.length<4){const x=R(4,20)*5;if(!v.includes(x))v.push(x)}const mx=Math.max(...v);return MC(`Sınıfların topladığı atık pil miktarı (kg):<div class="bars">${nm.map((n,i)=>`<div><span>${n}</span><i style="width:${v[i]/mx*100}%"></i><span>${v[i]}</span></div>`).join('')}</div>En çok pili hangi sınıf toplamıştır?`,nm[v.indexOf(mx)],nm.filter((_,i)=>v[i]!==mx))},
+ d=>{const c=pick([['Torbada yalnızca kırmızı bilyeler var. Torbadan mavi bilye çekilmesi','İmkânsız'],['Torbada yalnızca kırmızı bilyeler var. Torbadan kırmızı bilye çekilmesi','Kesin'],['Bir madeni para atıldığında yazı gelmesi','Eşit şanslı'],['Bir zar atıldığında 7 gelmesi','İmkânsız'],['Bir zar atıldığında 6 veya daha küçük bir sayı gelmesi','Kesin']]);return MC(`${c[0]} hangi tür olaydır?`,c[1],['Kesin','İmkânsız','Eşit şanslı'].filter(x=>x!==c[1]).concat(['Olası ama eşit şanslı değil']))},
+ d=>{const nm=['Ocak','Şubat','Mart','Nisan','Mayıs'];const v=nm.map(()=>R(10,60));const i=R(0,4),j=(i+R(1,4))%5;return NUM(`Bir barajdaki su seviyesi (metre):${tbl(['Ay','Seviye'],nm.map((n,k)=>[n,v[k]]))}${nm[i]} ve ${nm[j]} aylarındaki seviyelerin toplamı kaç metredir?`,v[i]+v[j])}
+];
+/* ---------- 6. SINIF ---------- */
+G.u61=[
+ d=>{const b=R(2,d<5?6:12);const e=b>9?2:b>5?R(2,3):R(2,4);return NUM(`${sup(b,e)} = ?`,b**e)},
+ d=>{const a=R(2,5),c=R(2,12);return NUM(`${sup(a,3)} + ${sup(c,2)} = ?`,a**3+c*c)},
+ d=>{const a=R(2,20),b=R(2,9),c=R(2,5);return NUM(`${a} + ${b} × ${sup(c,2)} = ?`,a+b*c*c)},
+ d=>{const a=R(12,99),b=R(11,89);return NUM(`${a} × ${b} + ${a} × ${100-b} = ?<br><small>İpucu: ortak çarpana dikkat!</small>`,a*100)},
+ d=>{const a=R(1,9),b=R(1,9),c=R(1,9),e1=R(4,6),e2=R(1,3);return NUM(`${a} × ${sup(10,e1)} + ${b} × ${sup(10,e2)} + ${c} = ?`,a*10**e1+b*10**e2+c)},
+ d=>{const y=R(1,5),x=y+R(3,6),a=R(2,4),k=R(2,4);return NUM(`(${x} − ${y})<sup>2</sup> × ${a} − ${sup(2,k)} = ?`,(x-y)**2*a-2**k)}
+];
+G.u62=[
+ d=>{const k=pick(d<4?[2,5,10]:[3,4,6,9]);const n=k*R(Math.ceil(1000/k),Math.floor(9999/k));return MC(`Aşağıdaki sayılardan hangisi <b>${k}</b> ile kalansız bölünür?`,fmt(n),[0,1,2,3,4].map(()=>fmt(notDiv(k,1000,9999))))},
+ d=>{const n=R(1000,99999);return NUM(`${fmt(n)} sayısının <b>9</b> ile bölümünden kalan kaçtır?`,n%9)},
+ d=>{for(let t=0;t<200;t++){const dg=[R(1,9),R(0,9),R(0,9),R(0,9)];const p=R(1,3);const ok=[];for(let a=0;a<10;a++){const x=dg.slice();x[p]=a;if(+x.join('')%9===0)ok.push(a)}if(ok.length===1){const s=dg.map((v,i)=>i===p?'<b>a</b>':v).join('');return NUM(`Dört basamaklı ${s} sayısı 9 ile kalansız bölünüyor. <b>a</b> kaçtır?`,ok[0])}}return NUM(`Dört basamaklı 48<b>a</b>5 sayısı 9 ile kalansız bölünüyor. a kaçtır?`,1)},
+ d=>{const dg=[R(1,9),R(0,9),R(0,9),R(0,9)];const p=R(1,3);const ok=[];for(let a=0;a<10;a++){const x=dg.slice();x[p]=a;if(+x.join('')%3===0)ok.push(a)}const s=dg.map((v,i)=>i===p?'<b>a</b>':v).join('');return NUM(`Dört basamaklı ${s} sayısı 3 ile kalansız bölünüyor. <b>a</b> rakamının alabileceği <b>en büyük</b> değer kaçtır?`,Math.max(...ok))},
+ d=>{const x=R(1,9),y=R(0,9),z=R(0,9);const ok=[];for(let a=0;a<10;a++)if((+(''+x+y+a+z)%4)===0)ok.push(a);if(!ok.length)return NUM(`Dört basamaklı 37<b>a</b>6 sayısı 4 ile kalansız bölünüyor. a kaç farklı değer alabilir?`,5);return NUM(`Dört basamaklı ${x}${y}<b>a</b>${z} sayısı 4 ile kalansız bölünüyor. <b>a</b> kaç farklı değer alabilir?`,ok.length)},
+ d=>{const x=R(1,9),y=R(0,9);let best=-1;for(let a=0;a<10;a++){if(+(''+x+a+y+'0')%3===0)best=a}return NUM(`Dört basamaklı ${x}<b>a</b>${y}<b>b</b> sayısı hem 10 hem de 3 ile kalansız bölünüyor. <b>a</b> en büyük kaçtır?`,best)}
+];
+G.u63=[
+ d=>{const pr=[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113];const cp=[21,27,33,39,49,51,57,63,69,77,81,87,91,93,111,117,119,121,133,143,161];return MC(`Aşağıdakilerden hangisi <b>asal</b> sayıdır?`,pick(pr),shuf(cp))},
+ d=>{const g=R(2,d<6?9:18);const [x,y]=cop(2,9);return NUM(`EBOB(${g*x}, ${g*y}) = ?`,g)},
+ d=>{const g=R(2,d<6?6:12);const [x,y]=cop(2,9);return NUM(`EKOK(${g*x}, ${g*y}) = ?`,g*x*y)},
+ d=>{const n=pick([30,42,60,66,70,78,84,90,105,110,126,130,154,165,210]);let s=0;for(let p=2;p<=n;p++)if(n%p===0&&isP(p))s+=p;return NUM(`${n} sayısının <b>farklı asal çarpanlarının toplamı</b> kaçtır?`,s)},
+ d=>{const g=R(3,15);const [x,y]=cop(2,9);return NUM(`Uzunlukları ${g*x} cm ve ${g*y} cm olan iki halat, hiç artmayacak şekilde eşit uzunlukta ve <b>en uzun</b> parçalara ayrılacak. Toplam kaç parça elde edilir?`,x+y)},
+ d=>{let a,b;do{a=R(4,18);b=R(4,18)}while(a===b||a%b===0||b%a===0);return NUM(`İki ambulans ekibi nöbetini ${a} günde bir ve ${b} günde bir değiştiriyor. İkisi bugün birlikte değiştirdiyse en az kaç gün sonra yeniden birlikte değiştirirler?`,lcm(a,b))}
+];
+G.u64=[
+ d=>{const a=R(2,50),b=R(2,50);return NUM(`|${fmt(-a)}| + |${fmt(b)}| = ?`,a+b)},
+ d=>{const a=-R(1,15),b=R(1,15);return NUM(`${fmt(a)} ile ${fmt(b)} arasında kaç tam sayı vardır?`,b-a-1)},
+ d=>{const s=new Set();while(s.size<4)s.add(R(-30,30));const v=[...s];const big=Math.random()<.5;const a=big?Math.max(...v):Math.min(...v);return MC(`Hangisi <b>en ${big?'büyüktür':'küçüktür'}</b>?`,fmt(a),v.filter(x=>x!==a).map(fmt))},
+ d=>{const a=R(-15,15),m=R(2,12),r=Math.random()<.5;return NUM(`Sayı doğrusunda <b>${fmt(a)}</b> noktasından ${m} birim ${r?'sağa':'sola'} gidilirse hangi sayıya ulaşılır?`,r?a+m:a-m)},
+ d=>{const t=-R(3,18),u=R(4,20);return NUM(`Bir dağ köyünde sabah sıcaklık ${fmt(t)} °C idi. Öğlene kadar ${u} °C arttı. Öğlen sıcaklık kaç °C oldu?`,t+u)},
+ d=>{const a=R(-20,20),b=R(-20,20);return Math.random()<.5?NUM(`${P(a)} + ${P(b)} = ?`,a+b):NUM(`${P(a)} − ${P(b)} = ?`,a-b)}
+];
+const fr2=()=>{let b,q;do{b=R(2,9);q=R(2,9)}while(b===q);return[R(1,b-1),b,R(1,q-1),q]};
+G.u65=[
+ d=>{const[a,b,c,q]=fr2();return FR(`${F(a,b)} + ${F(c,q)} = ?`,a*q+c*b,b*q)},
+ d=>{let[a,b,c,q]=fr2();if(a/b<c/q)[a,b,c,q]=[c,q,a,b];if(a*q===c*b)return FR(`${F(3,4)} − ${F(1,6)} = ?`,7,12);return FR(`${F(a,b)} − ${F(c,q)} = ?`,a*q-c*b,b*q)},
+ d=>{const[a,b,c,q]=fr2();return FR(`${F(a,b)} × ${F(c,q)} = ?`,a*c,b*q)},
+ d=>{const n=R(2,12),b=R(2,9),a=R(1,b-1);return FR(`${n} × ${F(a,b)} = ?`,n*a,b)},
+ d=>{const[a,b,c,q]=fr2();return FR(`${F(a,b)} ÷ ${F(c,q)} = ?`,a*q,b*c)},
+ d=>{let a,b,c,q;do{[a,b,c,q]=fr2()}while(a/b+c/q>1);return FR(`Bir su deposunun ${F(a,b)} kadarı dolu. Depoya ${F(c,q)} kadarı daha su eklenirse deponun kaçta kaçı dolu olur?`,a*q+c*b,b*q)}
+];
+G.u66=[
+ d=>{const x=R(2,9)/10,y=R(2,9)/10;return NUM(`${fmt(x)} × ${fmt(y)} = ?`,x*y)},
+ d=>{const x=R(11,99)/10,k=R(2,9);return NUM(`${fmt(x)} × ${k} = ?`,x*k)},
+ d=>{const q=R(2,15),y=R(2,9)/10;return NUM(`${fmt(r6(q*y))} ÷ ${fmt(y)} = ?`,q)},
+ d=>{const g=R(2,6);const[a,b]=cop(1,9);return FR(`Bir kampta ${a*g} çocuk ve ${b*g} yetişkin var. Çocuk sayısının yetişkin sayısına oranı kaçtır?<br><small>Kesir olarak yazınız.</small>`,a*g,b*g)},
+ d=>{const p=R(105,495)/10,k=R(2,6);return NUM(`Kilogramı ${fmt(p)} TL olan elmadan ${k} kg alan biri kaç TL öder?`,p*k)},
+ d=>{const a=R(1,8),b=R(a+1,9),k=R(2,6);return NUM(`${F(a,b)} = ${F(a*k,'x')} ise x kaçtır?`,b*k)}
+];
+G.u67=[
+ d=>{const a=R(2,9),b=R(1,20),x=R(1,d<5?9:15);return NUM(`x = ${x} için <b>${a}x + ${b}</b> ifadesinin değeri kaçtır?`,a*x+b)},
+ d=>{const p=R(2,6),q=R(1,4),a=R(3,9),b=R(1,4);return NUM(`a = ${a} ve b = ${b} için <b>${p}a − ${q}b</b> ifadesinin değeri kaçtır?`,p*a-q*b)},
+ d=>{const k=R(2,9),m=R(2,9);const o=[`${k}a − ${m}`,`${k}(a − ${m})`,`${m} − ${k}a`,`${k}a + ${m}`,`a − ${k*m}`];const w=R(0,1);return MC(w?`"a sayısının ${k} katının ${m} eksiği" ifadesi hangisidir?`:`"a sayısının ${m} eksiğinin ${k} katı" ifadesi hangisidir?`,w?o[0]:o[1],w?[o[1],o[2],o[3],o[4]]:[o[0],o[2],o[3],o[4]])},
+ d=>{const p=R(3,9),q=R(2,9),r=R(1,p+q-2);const c=p+q-r;return MC(`<b>${p}x + ${q}x − ${r}x</b> ifadesinin en sade hâli hangisidir?`,`${c}x`,[`${p+q+r}x`,`${c}`,`${Math.abs(p-q-r)||1}x`,`${c+1}x`])},
+ d=>{const p=R(4,9),r=R(1,p-1),c1=R(1,9),c2=R(1,9);return MC(`<b>${p}x + ${c1} − ${r}x + ${c2}</b> ifadesinin en sade hâli hangisidir?`,`${p-r}x + ${c1+c2}`,[`${p+r}x + ${c1+c2}`,`${p-r}x + ${Math.abs(c1-c2)}`,`${p-r+c1+c2}x`,`${p-r}x − ${c1+c2}`])},
+ d=>{const a=R(1,9);return MC(`Kenar uzunlukları x, x + ${a} ve 2x cm olan üçgenin çevresini gösteren ifade hangisidir?`,`4x + ${a}`,[`3x + ${a}`,`4x`,`2x + ${a}`,`4x + ${2*a}`])}
+];
+G.u68=[
+ d=>{const b=2*R(2,15),h=R(2,20);return NUM(`Taban uzunluğu ${b} cm, yüksekliği ${h} cm olan üçgenin alanı kaç cm²'dir?`,b*h/2)},
+ d=>{const b=R(3,20),h=R(2,15);return NUM(`Taban uzunluğu ${b} cm, bu tabana ait yüksekliği ${h} cm olan paralelkenarın alanı kaç cm²'dir?`,b*h)},
+ d=>{const x=R(20,160);return NUM(`Kesişen iki doğrunun oluşturduğu açılardan biri ${x}°'dir. Bu açıya <b>komşu</b> olan açı kaç derecedir?`,180-x)},
+ d=>{const x=R(20,160);return NUM(`Kesişen iki doğrunun oluşturduğu açılardan biri ${x}°'dir. Bu açının <b>ters açısı</b> kaç derecedir?`,x)},
+ d=>{const b=R(3,15),h=R(2,15);return NUM(`Alanı ${b*h} cm² olan paralelkenarın taban uzunluğu ${b} cm ise bu tabana ait yükseklik kaç cm'dir?`,h)},
+ d=>{const a=R(6,20),b=R(4,14);return NUM(`Kenarları ${a} m ve ${b} m olan dikdörtgen bir alana, köşegeni boyunca bir ip gerilerek iki üçgen bölge oluşturuluyor. Üçgen bölgelerden birinin alanı kaç m²'dir?`,a*b/2)}
+];
+G.u69=[
+ d=>{const a=R(2,12),b=R(2,12),c=R(2,12);return NUM(`Boyutları ${a} cm, ${b} cm ve ${c} cm olan dikdörtgenler prizmasının hacmi kaç cm³'tür?`,a*b*c)},
+ d=>{const a=R(2,12);return NUM(`Bir ayrıtı ${a} cm olan küpün hacmi kaç cm³'tür?`,a**3)},
+ d=>{const L=R(2,9)+pick([0,.5,.25]);return NUM(`${fmt(L)} litre kaç mililitredir?`,L*1000)},
+ d=>{const a=pick([20,30,40,50,60]),b=pick([20,25,30,40]),c=pick([10,20,30,50]);return NUM(`Boyutları ${a} cm, ${b} cm ve ${c} cm olan bir akvaryum tamamen dolu iken kaç litre su alır?<br><small>1 L = 1000 cm³</small>`,a*b*c/1000)},
+ d=>{const s=R(4,30),h=R(2,12);return NUM(`Hacmi ${s*h} cm³ olan bir prizmanın taban alanı ${s} cm² ise yüksekliği kaç cm'dir?`,h)}
+];
+G.u610=[
+ d=>{const n=R(3,6);const v=[];for(let i=0;i<n;i++)v.push(R(5,40));const s=v.reduce((a,b)=>a+b,0);v[n-1]+=(n-s%n)%n;return NUM(`${v.join(', ')}<br><small>Bu verilerin aritmetik ortalaması kaçtır?</small>`,v.reduce((a,b)=>a+b,0)/n)},
+ d=>{const v=[];for(let i=0;i<6;i++)v.push(R(12,95));return NUM(`Bir haftalık yağış ölçümleri (mm): ${v.join(', ')}<br><small>Verilerin açıklığı kaçtır?</small>`,Math.max(...v)-Math.min(...v))},
+ d=>{const n=R(3,6),m=R(10,20),m2=m+R(1,4);return NUM(`${n} sayının aritmetik ortalaması ${m}'dir. Bu sayılara bir sayı daha eklenince ortalama ${m2} oluyor. Eklenen sayı kaçtır?`,(n+1)*m2-n*m)},
+ d=>{const k=R(1,9),m=R(1,9),y=R(0,6);const c=pick([['kırmızı',k],['mavi',m]]);return FR(`Bir torbada ${k} kırmızı, ${m} mavi${y?`, ${y} yeşil`:''} top var. Rastgele çekilen bir topun <b>${c[0]}</b> olma olasılığı kaçtır?`,c[1],k+m+y)},
+ d=>{const e=pick([['çift sayı gelmesi',3],['asal sayı gelmesi',3],['3\'ten büyük bir sayı gelmesi',3],['5 gelmesi',1],['6\'nın bir böleni gelmesi',4],['3\'ün katı gelmesi',2]]);return FR(`Bir zar atılıyor. Zarın üst yüzüne <b>${e[0]}</b> olasılığı kaçtır?`,e[1],6)}
+];
+/* ---------- 7. SINIF ---------- */
+const sgn=()=>Math.random()<.5?-1:1;
+G.u71=[
+ d=>{const a=R(2,15)*sgn(),b=R(2,12)*sgn();return NUM(`${P(a)} × ${P(b)} = ?`,a*b)},
+ d=>{const a=R(2,15)*sgn(),b=R(2,12)*sgn();return NUM(`${P(a*b)} ÷ ${P(b)} = ?`,a)},
+ d=>{const k=R(2,5),e=R(2,4);return NUM(`(${fmt(-k)})<sup>${e}</sup> = ?`,(-k)**e)},
+ d=>{const k=R(2,5),e=R(2,3);return NUM(`−${sup(k,e)} = ?<br><small>Parantez olmadığına dikkat!</small>`,-(k**e))},
+ d=>{const a=-R(2,9),b=R(2,9),c=-R(2,6),q=R(2,6);return NUM(`${P(a)} × ${b} − ${P(c*q)} ÷ ${P(c)} = ?`,a*b-q)},
+ d=>{const s=R(10,30),u=R(3,12),v=R(5,15);return NUM(`Bir dalgıç deniz seviyesinin ${s} m altındadır. Önce ${u} m yükseliyor, sonra ${v} m alçalıyor. Dalgıcın konumu kaç metredir? <small>(deniz seviyesinin altı negatif)</small>`,-s+u-v)}
+];
+G.u72=[
+ d=>{const a=R(1,8);return FR(`0,<span class="ov">${a}</span> devirli ondalık sayısının kesir gösterimi nedir?`,a,9)},
+ d=>{let ab;do{ab=R(10,98)}while(ab%11===0);return FR(`0,<span class="ov">${ab}</span> devirli ondalık sayısının kesir gösterimi nedir?`,ab,99)},
+ d=>{const n=pick([25,75,5,2,4,6,8,125,375,625]);const den=n<10?10:n<100?100:1000;return FR(`${fmt(n/den)} ondalık sayısını kesir olarak yazınız.`,n,den)},
+ d=>{const s=[];while(s.length<4){const q=R(2,9),n=-R(1,q*2);if(!s.some(f=>f[0]*q===n*f[1]))s.push([n,q])}const big=Math.random()<.5;const best=s.reduce((m,f)=>(big?f[0]/f[1]>m[0]/m[1]:f[0]/f[1]<m[0]/m[1])?f:m);return MC(`Hangisi <b>en ${big?'büyüktür':'küçüktür'}</b>?`,FS(best[0],best[1]),s.filter(f=>f!==best).map(f=>FS(f[0],f[1])))},
+ d=>{let q,n;do{q=R(2,9);n=-R(q+1,q*5)}while(n%q===0);const f=Math.floor(n/q);return MC(`${FS(n,q)} sayısı sayı doğrusunda hangi iki ardışık tam sayı arasındadır?`,`${fmt(f)} ile ${fmt(f+1)}`,[`${fmt(f+1)} ile ${fmt(f+2)}`,`${fmt(f-1)} ile ${fmt(f)}`,`${fmt(-f-1)} ile ${fmt(-f)}`])}
+];
+G.u73=[
+ d=>{const[a,b,c,q]=fr2();return FR(`${F(a,b)} + (−${F(c,q)}) = ?`,a*q-c*b,b*q)},
+ d=>{const[a,b,c,q]=fr2();return FR(`(−${F(a,b)}) × ${F(c,q)} = ?`,-a*c,b*q)},
+ d=>{const[a,b,c,q]=fr2();return FR(`(−${F(a,b)}) ÷ (−${F(c,q)}) = ?`,a*q,b*c)},
+ d=>{const b=R(2,5),e=R(2,3);return FR(`(−${F(1,b)})<sup>${e}</sup> = ?`,(-1)**e,b**e)},
+ d=>{const x=R(11,49)/10,y=R(2,9)/10*(Math.random()<.5?1:10);return NUM(`(${fmt(-x)}) × ${fmt(y)} = ?`,-x*y)},
+ d=>{const a=R(1,4),b=R(5,9);return FR(`${F(a,b)} − 1 = ?`,a-b,b)}
+];
+G.u74=[
+ d=>{const a=R(2,9),b=R(-9,9),n=R(5,30);return NUM(`Genel terimi <b>${a}n ${SG(b)}</b> olan örüntünün ${n}. terimi kaçtır?`,a*n+b)},
+ d=>{const a=R(2,7),b=R(1,9);const seq=[1,2,3,4].map(n=>a*n+b);return MC(`${seq.join(', ')}, ... örüntüsünün genel terimi hangisidir?`,`${a}n + ${b}`,[`${b}n + ${a}`,`n + ${a+b}`,`${a}n − ${b}`,`${a+b}n`])},
+ d=>{const k=R(2,9),a=R(2,9),b=R(1,9);return NUM(`${k}(${a}x − ${b}) ifadesinin <b>sabit terimi</b> kaçtır?`,-k*b)},
+ d=>{const p=R(2,5),a=R(2,6),b=R(1,9),q=R(2,4),c=R(1,9);const w=R(0,1);return NUM(`${p}(${a}x + ${b}) − ${q}(x − ${c}) ifadesi sadeleştirildiğinde ${w?'<b>x\'in katsayısı</b>':'<b>sabit terim</b>'} kaç olur?`,w?p*a-q:p*b+q*c)},
+ d=>{const x=R(-5,5),y=R(-5,5),a=R(2,6),b=R(2,6);return NUM(`x = ${fmt(x)} ve y = ${fmt(y)} için <b>${a}x − ${b}y</b> ifadesinin değeri kaçtır?`,a*x-b*y)}
+];
+G.u75=[
+ d=>{const x=R(-9,12),a=R(2,9);let b=R(-20,20);if(!b)b=7;return NUM(`${a}x ${SG(b)} = ${fmt(a*x+b)}<br><small>denkleminde x kaçtır?</small>`,x)},
+ d=>{const x=R(-6,12),a=R(2,6),b=R(1,9);return NUM(`${a}(x − ${b}) = ${fmt(a*(x-b))} ise x kaçtır?`,x)},
+ d=>{const a=R(3,9),c=R(1,a-1),x=R(-8,10),b=R(-15,15);const e=a*x+b-c*x;return NUM(`${a}x ${SG(b)} = ${c===1?'':c}x ${SG(e)}<br><small>denkleminde x kaçtır?</small>`,x)},
+ d=>{const k=R(2,6),m=R(1,15),x=R(2,20);return NUM(`Bir sayının ${k} katının ${m} fazlası ${k*x+m} ise bu sayı kaçtır?`,x)},
+ d=>{const m=R(2,4),k=R(3,10);return NUM(`Ece'nin yaşı, kardeşinin yaşının ${m} katıdır. İkisinin yaşları toplamı ${(m+1)*k} ise Ece kaç yaşındadır?`,m*k)},
+ d=>{const a=R(2,6),x=a*R(-5,8),b=R(1,9);return NUM(`${F('x',a)} ${SG(b)} = ${fmt(x/a+b)} ise x kaçtır?`,x)}
+];
+G.u76=[
+ d=>{const p=R(3,25),n1=R(2,9),n2=R(2,15);return NUM(`${n1} paket pil ${n1*p} TL ise aynı pilden ${n2} paket kaç TL'dir?`,n2*p)},
+ d=>{const w1=R(2,12),w2=R(2,12);const t1=w2/gcd(w1,w2)*R(1,4);return NUM(`Bir enkaz alanını ${w1} gönüllü ${t1} saatte temizliyor. Aynı hızda çalışan ${w2} gönüllü bu alanı kaç saatte temizler?`,w1*t1/w2)},
+ d=>{const[a,b]=cop(1,9),k=R(5,30);return NUM(`${(a+b)*k} koli yardım, iki köye ${a} ve ${b} sayılarıyla orantılı olarak paylaştırılıyor. <b>Fazla pay alan</b> köye kaç koli düşer?`,Math.max(a,b)*k)},
+ d=>{const s=pick([50000,100000,200000,500000]),cm=R(2,15);return NUM(`1 : ${fmt(s)} ölçekli bir haritada iki köy arası ${cm} cm'dir. Gerçek uzaklık kaç km'dir?`,cm*s/100000)},
+ d=>{const v=pick([40,50,60,80,90]),t=pick([1.5,2,2.5,3,0.5]);return NUM(`Saatte ${v} km hızla giden bir ambulans ${fmt(v*t)} km yolu kaç saatte alır?`,t)},
+ d=>{const a=R(1,9),b=R(2,9),k=R(2,6);return NUM(`${F('x',a*k)} = ${F(b,k)} ise x kaçtır?`,a*b)}
+];
+G.u77=[
+ d=>{const p=pick([10,20,25,30,50]),P0=R(2,30)*20;return NUM(`Fiyatı ${fmt(P0)} TL olan bir ürüne <b>%${p} zam</b> yapılıyor. Yeni fiyat kaç TL olur?`,P0*(100+p)/100)},
+ d=>{const p=pick([10,20,25,30,40,50]),P0=R(2,30)*20;return NUM(`Fiyatı ${fmt(P0)} TL olan bir ürüne <b>%${p} indirim</b> yapılıyor. İndirimli fiyat kaç TL olur?`,P0*(100-p)/100)},
+ d=>{const p=pick([5,10,20,25,40,60,75]),b=R(2,20)*20;return NUM(`${fmt(b*p/100)} sayısı, ${fmt(b)} sayısının yüzde kaçıdır?`,p)},
+ d=>{const p=pick([10,20,25,40,50]),P0=R(2,30)*20;return NUM(`%${p} indirimle ${fmt(P0*(100-p)/100)} TL'ye satılan bir ürünün indirimsiz fiyatı kaç TL'dir?`,P0)},
+ d=>{const c=R(2,20)*20,p=pick([5,10,15,20,25,30]);return NUM(`Maliyeti ${fmt(c)} TL olan bir ürün %${p} kârla satılıyor. Satış fiyatı kaç TL'dir?`,c*(100+p)/100)}
+];
+const POLY={5:'beşgen',6:'altıgen',7:'yedigen',8:'sekizgen',9:'dokuzgen',10:'ongen',12:'on ikigen'};
+G.u78=[
+ d=>{const x=R(5,85);return NUM(`${x}° ölçülü bir açının <b>tümleri</b> kaç derecedir?`,90-x)},
+ d=>{const x=R(5,175);return NUM(`${x}° ölçülü bir açının <b>bütünleri</b> kaç derecedir?`,180-x)},
+ d=>{const n=pick([5,6,7,8,9,10,12]);return NUM(`Bir ${POLY[n]}in iç açılarının ölçüleri toplamı kaç derecedir?`,(n-2)*180)},
+ d=>{const n=pick([5,6,8,9,10,12]);return NUM(`Düzgün bir ${POLY[n]}in bir iç açısı kaç derecedir?`,(n-2)*180/n)},
+ d=>{const n=pick([5,6,8,9,10,12,15,18,20]);return NUM(`Bir dış açısı ${360/n}° olan düzgün çokgen kaç kenarlıdır?`,n)},
+ d=>{const n=R(5,12);return NUM(`${n} kenarlı bir çokgenin kaç köşegeni vardır?`,n*(n-3)/2)},
+ d=>{const x=R(30,150);return NUM(`İki paralel doğruyu kesen bir doğrunun oluşturduğu açılardan biri ${x}°'dir. Bu açının <b>iç ters</b> açısı kaç derecedir?`,x)}
+];
+G.u79=[
+ d=>{const r=R(2,20);return NUM(`Yarıçapı ${r} cm olan çemberin çevresi kaç cm'dir? <small>(π = 3)</small>`,6*r)},
+ d=>{const r=R(2,15);return NUM(`Yarıçapı ${r} cm olan dairenin alanı kaç cm²'dir? <small>(π = 3)</small>`,3*r*r)},
+ d=>{const c=2*R(2,20);return NUM(`Çapı ${c} m olan dairesel bir havuzun çevresi kaç metredir? <small>(π = 3)</small>`,3*c)},
+ d=>{const r=R(2,20);return NUM(`Çevresi ${6*r} cm olan çemberin yarıçapı kaç cm'dir? <small>(π = 3)</small>`,r)},
+ d=>{const a=pick([30,45,60,90,120,180]);let r=R(2,20);while((6*r*a)%360)r++;return NUM(`Yarıçapı ${r} cm olan çemberde ${a}° lik merkez açının gördüğü yayın uzunluğu kaç cm'dir? <small>(π = 3)</small>`,6*r*a/360)},
+ d=>{const a=pick([30,60,90,120]);let r=R(2,12);while((3*r*r*a)%360)r++;return NUM(`Yarıçapı ${r} cm olan dairede ${a}° lik merkez açılı daire diliminin alanı kaç cm²'dir? <small>(π = 3)</small>`,3*r*r*a/360)},
+ d=>{const r=pick([20,25,30,35,40]),t=R(5,20);return NUM(`Yarıçapı ${r} cm olan bir tekerlek ${t} tam tur atınca kaç cm yol alır? <small>(π = 3)</small>`,6*r*t)}
+];
+G.u710=[
+ d=>{const n=pick([5,7]);const v=[];for(let i=0;i<n;i++)v.push(R(1,60));const s=v.slice().sort((a,b)=>a-b);return NUM(`${v.join(', ')}<br><small>Bu verilerin <b>ortancası</b> kaçtır?</small>`,s[(n-1)/2])},
+ d=>{const v=[];for(let i=0;i<6;i++)v.push(R(1,60));v.sort((a,b)=>a-b);if((v[2]+v[3])%2)for(let i=3;i<6;i++)v[i]++;return NUM(`${shuf(v).join(', ')}<br><small>Bu verilerin <b>ortancası</b> kaçtır?</small>`,(v[2]+v[3])/2)},
+ d=>{const m=R(5,50);const v=[m,m,m];while(v.length<7){const x=R(5,50);if(!v.includes(x))v.push(x)}return NUM(`${shuf(v).join(', ')}<br><small>Bu verilerin <b>tepe değeri</b> kaçtır?</small>`,m)},
+ d=>{const v=[];for(let i=0;i<7;i++)v.push(R(-8,25));return NUM(`Bir şehirde bir haftalık en düşük sıcaklıklar (°C): ${v.map(fmt).join(', ')}<br><small>Verilerin açıklığı kaçtır?</small>`,Math.max(...v)-Math.min(...v))},
+ d=>{const n=pick([4,5,6]);const v=[];for(let i=0;i<n;i++)v.push(R(40,100));const s=v.reduce((a,b)=>a+b,0);v[n-1]+=(n-s%n)%n;return NUM(`Bir öğrencinin sınav puanları: ${v.join(', ')}<br><small>Puanların aritmetik ortalaması kaçtır?</small>`,v.reduce((a,b)=>a+b,0)/n)}
+];
+/* ---------- 8. SINIF ---------- */
+const pf=e=>e.map(([p,k])=>k===1?`${p}`:sup(p,k)).join(' · ');
+G.u81=[
+ d=>{const n=pick([12,18,20,24,28,30,36,40,42,45,48,60,72,84,90,96,100,120]);let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return NUM(`${n} sayısının kaç tane <b>pozitif tam sayı böleni</b> vardır?`,c)},
+ d=>{const a=R(1,4),b=R(0,2),c=R(0,2);const e=[[2,a]];if(b)e.push([3,b]);if(c)e.push([5,c]);const n=2**a*3**b*5**c;const alt=[];for(let i=0;i<e.length;i++){const x=e.map(z=>z.slice());x[i][1]++;alt.push(pf(x))}alt.push(pf(e.map(([p,k])=>[p,k]).concat([[7,1]])));if(e.length>1)alt.push(pf([[2,a+b]]));alt.push(pf([[2,a===1?2:a-1],...e.slice(1)]));return MC(`${n} sayısının asal çarpanlarına ayrılmış biçimi hangisidir?`,pf(e),alt)},
+ d=>{const g=R(6,30);const[x,y]=cop(2,9);const w=R(0,1);return w?NUM(`EBOB(${g*x}, ${g*y}) = ?`,g):NUM(`EKOK(${g*x}, ${g*y}) = ?`,g*x*y)},
+ d=>{const good=pick([[8,15],[9,16],[14,25],[21,10],[27,20],[16,35],[49,18],[26,45]]);const bad=[];while(bad.length<4){const p=R(2,7),a=p*R(2,9),b=p*R(2,9);if(a!==b)bad.push(`(${a}, ${b})`)}return MC(`Aşağıdaki sayı ikililerinden hangisi <b>aralarında asaldır</b>?`,`(${good[0]}, ${good[1]})`,bad)},
+ d=>{const g=R(3,12);const[x,y]=cop(2,9);return NUM(`Kenar uzunlukları ${g*x} m ve ${g*y} m olan dikdörtgen biçimindeki bir kamp alanının çevresine, köşelere de birer tane gelmek şartıyla, eşit aralıklarla ve <b>en az sayıda</b> direk dikilecektir. Kaç direk gerekir?`,2*(x+y))},
+ d=>{const g=R(2,9);const[x,y]=cop(2,7);return NUM(`İki sayının EBOB'u ${g}, EKOK'u ${g*x*y}'dir. Sayılardan biri ${g*x} ise diğeri kaçtır?`,g*y)}
+];
+const sci=(m,k)=>{const ds=String(Math.round(m*10));if(k<0)return '0,'+'0'.repeat(-k-1)+ds.replace(/0+$/,'');return fmt(Math.round(m*10)*10**(k-1))};
+G.u82=[
+ d=>{const b=R(2,5),e=R(1,3);return FR(`${sup(b,'−'+e)} = ?<br><small>Kesir olarak yazınız.</small>`,1,b**e)},
+ d=>{const b=R(2,9),m=R(d<5?1:-5,9),n=R(d<5?1:-5,9);return NUM(`${sup(b,m)} · ${sup(b,n)} = ${b}<sup>?</sup><br><small>? kaçtır?</small>`,m+n)},
+ d=>{const b=R(2,9),m=R(2,12),n=R(-4,9);return NUM(`${sup(b,m)} ÷ ${sup(b,n)} = ${b}<sup>?</sup><br><small>? kaçtır?</small>`,m-n)},
+ d=>{const b=R(2,9),m=R(2,6),n=R(2,5)*(d>6?sgn():1);return NUM(`(${sup(b,m)})<sup>${fmt(n)}</sup> = ${b}<sup>?</sup><br><small>? kaçtır?</small>`,m*n)},
+ d=>{const m=R(11,99)/10,k=pick([-7,-6,-5,-4,-3,-2,3,4,5,6,7,8,9]);return NUM(`${sci(m,k)} sayısı bilimsel gösterimle ${fmt(m)} × 10<sup>n</sup> biçiminde yazılıyor. <b>n</b> kaçtır?`,k)},
+ d=>{const a=R(3,6),b=-R(4,8),c=R(2,6);const s=a+b+c;if(s<0||s>6)return NUM(`${sup(2,4)} · ${sup(2,'−6')} · ${sup(2,5)} = ?`,8);return NUM(`${sup(2,a)} · ${sup(2,b)} · ${sup(2,c)} = ?`,2**s)},
+ d=>{const m=R(11,99)/10,k=R(3,8);const ok=`${fmt(m)} × 10<sup>${k}</sup>`;return MC(`Aşağıdakilerden hangisi <b>bilimsel gösterimdir</b>?`,ok,[`${fmt(m*10)} × 10<sup>${k-1}</sup>`,`${fmt(r6(m/10))} × 10<sup>${k+1}</sup>`,`10 × 10<sup>${k}</sup>`,`${fmt(m*100)} × 10<sup>${k-2}</sup>`])}
+];
+G.u83=[
+ d=>{const k=R(2,d<5?12:25);return NUM(`${SQ(k*k)} = ?`,k)},
+ d=>{let n;do{n=R(2,200)}while(Number.isInteger(Math.sqrt(n)));const f=Math.floor(Math.sqrt(n));return MC(`${SQ(n)} hangi iki ardışık tam sayı arasındadır?`,`${f} ile ${f+1}`,[`${f-1} ile ${f}`,`${f+1} ile ${f+2}`,`${f+2} ile ${f+3}`])},
+ d=>{const b=pick([2,3,5,6,7]),a=R(2,9);return MC(`${SQ(a*a*b)} ifadesinin <b>a√b</b> biçimindeki yazılışı hangisidir?`,`${a}${SQ(b)}`,[b!==a?`${b}${SQ(a)}`:`${a+2}${SQ(b)}`,`${a*a}${SQ(b)}`,`${a+1}${SQ(b)}`,`${a}${SQ(2*b)}`])},
+ d=>{const k=pick([2,3,5,6,7]),m=R(1,4),n=R(2,5);return NUM(`${SQ(k*m*m)} · ${SQ(k*n*n)} = ?`,k*m*n)},
+ d=>{const b=pick([2,3,5,7]),a=R(2,9),c=R(2,9);return MC(`${a}${SQ(b)} + ${c}${SQ(b)} = ?`,`${a+c}${SQ(b)}`,[`${a+c}${SQ(2*b)}`,`${a*c}${SQ(b)}`,`${a+c+1}${SQ(b)}`,`${a+c}`])},
+ d=>{const b=pick([2,3,5]),p=R(2,4),q=R(2,5);return MC(`${SQ(p*p*b)} + ${SQ(q*q*b)} = ?`,`${p+q}${SQ(b)}`,[`${SQ((p*p+q*q)*b)}`,`${p*q}${SQ(b)}`,`${p+q}${SQ(2*b)}`,`${p+q+1}${SQ(b)}`])},
+ d=>{const k=R(2,15);return NUM(`${SQ(r6(k*k/100))} = ?`,k/10)}
+];
+const WORDS=['MATEMATİK','KURTARMA','OLASILIK','KAREKÖK','ÇARPAN','EŞİTSİZLİK'];
+G.u84=[
+ d=>{const k=R(1,9),m=R(1,9),y=R(0,6);const c=pick([['kırmızı',k],['mavi',m]]);return FR(`Bir torbada ${k} kırmızı, ${m} mavi${y?`, ${y} beyaz`:''} top var. Rastgele çekilen bir topun <b>${c[0]}</b> olma olasılığı kaçtır?`,c[1],k+m+y)},
+ d=>{const e=pick([['asal sayı gelmesi',3],['4\'ten küçük bir sayı gelmesi',3],['6\'nın bir böleni gelmesi',4],['5\'ten büyük bir sayı gelmesi',1],['tek sayı gelmesi',3],['3\'ün katı gelmesi',2]]);return FR(`Hilesiz bir zar atılıyor. <b>${e[0]}</b> olasılığı kaçtır?`,e[1],6)},
+ d=>{const w=pick(WORDS);const ch=Array.from(w);const L=pick(ch);return FR(`"${w}" kelimesinin harfleri ayrı kartlara yazılıp bir torbaya atılıyor. Rastgele çekilen kartta <b>${L}</b> harfi olma olasılığı kaçtır?`,ch.filter(x=>x===L).length,ch.length)},
+ d=>{const k=R(1,6),m=k+R(1,8);return NUM(`Bir torbada ${k} kırmızı ve ${m} mavi top var. Kırmızı top çekme olasılığının ${F(1,2)} olması için torbaya kaç kırmızı top eklenmelidir?`,m-k)},
+ d=>{const n=R(10,40),k=R(1,n-1);return FR(`Bir sınıfta ${n} öğrenci var ve bunlardan ${k} tanesi gözlüklüdür. Rastgele seçilen bir öğrencinin <b>gözlüksüz</b> olma olasılığı kaçtır?`,n-k,n)}
+];
+G.u85=[
+ d=>{const a=R(2,12)*sgn();const w=R(0,1);return NUM(`(x ${SG(a)})<sup>2</sup> = x<sup>2</sup> + bx + c özdeşliğinde ${w?'<b>b</b>':'<b>c</b>'} kaçtır?`,w?2*a:a*a)},
+ d=>{const p=R(21,99),q=p-R(1,9)*2;return NUM(`${sup(p,2)} − ${sup(q,2)} = ?<br><small>İki kare farkını kullanın.</small>`,(p-q)*(p+q))},
+ d=>{const a=R(-9,9)||3,b=R(-9,9)||-4;const w=R(0,1);return NUM(`(x ${SG(a)})(x ${SG(b)}) çarpımı açıldığında ${w?'<b>x\'in katsayısı</b>':'<b>sabit terim</b>'} kaç olur?`,w?a+b:a*b)},
+ d=>{const k=R(2,12);const s=Math.random()<.5;return MC(`x<sup>2</sup> − ${k*k} ifadesinin çarpanlarından biri hangisidir?`,s?`x − ${k}`:`x + ${k}`,[`x − ${k*k}`,`x + ${k*k}`,`x − ${2*k}`,`x + ${2*k}`])},
+ d=>{const a=R(1,9),b=R(1,9);return NUM(`a + b = ${a+b} ve a · b = ${a*b} ise a<sup>2</sup> + b<sup>2</sup> kaçtır?`,a*a+b*b)},
+ d=>{const a=R(2,9);return MC(`Kenarları (x + ${a}) cm ve (x − ${a}) cm olan dikdörtgenin alanını gösteren ifade hangisidir?`,`x<sup>2</sup> − ${a*a}`,[`x<sup>2</sup> + ${a*a}`,`x<sup>2</sup> − ${2*a}`,`2x`,`x<sup>2</sup> − ${a}`])}
+];
+G.u86=[
+ d=>{const m=R(-5,5)||2,x1=R(-5,5),y1=R(-5,5),dx=R(1,5);return NUM(`A(${fmt(x1)}, ${fmt(y1)}) ve B(${fmt(x1+dx)}, ${fmt(y1+m*dx)}) noktalarından geçen doğrunun eğimi kaçtır?`,m)},
+ d=>{const m=R(2,6)*sgn(),n=R(-9,9)||5;return MC(`y = ${fmt(m)}x ${SG(n)} doğrusu y eksenini hangi noktada keser?`,`(0, ${fmt(n)})`,[`(${fmt(n)}, 0)`,`(0, ${fmt(m)})`,`(${fmt(m)}, ${fmt(n)})`,`(0, ${fmt(-n)})`])},
+ d=>{const m=R(2,6)*sgn(),x0=R(-6,6)||3;const n=-m*x0;return NUM(`y = ${fmt(m)}x ${SG(n)} doğrusunun x eksenini kestiği noktanın apsisi kaçtır?`,x0)},
+ d=>{const m=R(2,5)*sgn(),n=R(-6,6);const x=R(-3,4),y=m*x+n;return MC(`Aşağıdaki noktalardan hangisi y = ${fmt(m)}x ${SG(n)} doğrusu üzerindedir?`,`(${fmt(x)}, ${fmt(y)})`,[`(${fmt(x)}, ${fmt(y+1)})`,`(${fmt(y)}, ${fmt(x)})`,`(${fmt(x+1)}, ${fmt(y)})`,`(${fmt(-x)}, ${fmt(y)})`])},
+ d=>{const a=pick([30,40,50,60]),k=pick([10,12,15,20]),km=R(4,25);return NUM(`Bir taksinin açılış ücreti ${a} TL, kilometre başına ücreti ${k} TL'dir. ${a+k*km} TL ödenen bir yolculuk kaç km'dir?`,km)},
+ d=>{const m=R(2,5),n=R(-8,8),a=R(-5,6);return NUM(`y = ${fmt(m)}x ${SG(n)} doğrusu (a, ${fmt(m*a+n)}) noktasından geçiyorsa a kaçtır?`,a)}
+];
+const OPS={'<':(l,r)=>l<r,'≤':(l,r)=>l<=r,'>':(l,r)=>l>r,'≥':(l,r)=>l>=r};
+G.u87=[
+ d=>{const a=R(2,7)*(d>5?sgn():1),b=R(-12,12),c=R(-20,30),op=pick(Object.keys(OPS));const sol=[];for(let x=-200;x<=200;x++)if(OPS[op](a*x+b,c))sol.push(x);const up=sol[sol.length-1]===200;return NUM(`${fmt(a)}x ${SG(b)} ${op} ${fmt(c)} eşitsizliğini sağlayan <b>en ${up?'küçük':'büyük'}</b> tam sayı kaçtır?`,up?sol[0]:sol[sol.length-1])},
+ d=>{const a=R(2,4),b=R(-5,5),lo=R(-12,0),hi=lo+R(6,20);const o1=pick(['<','≤']),o2=pick(['<','≤']);let c=0;for(let x=-100;x<=100;x++){const v=a*x+b;if(OPS[o1](lo,v)&&OPS[o2](v,hi))c++}return NUM(`${fmt(lo)} ${o1} ${a}x ${SG(b)} ${o2} ${fmt(hi)} eşitsizliğini sağlayan kaç tam sayı vardır?`,c)},
+ d=>{const L=pick([450,500,600,630,750]),w=R(60,90),k=pick([15,20,25,30]);return NUM(`Bir asansörün taşıma sınırı ${L} kg'dır. Ağırlığı ${w} kg olan bir görevli, her biri ${k} kg olan yardım kolilerinden <b>en fazla</b> kaç tanesini asansörle bir seferde taşıyabilir?`,Math.floor((L-w)/k))},
+ d=>{const p=pick([20,25,30]),g=R(80,200),t=R(300,600);return NUM(`Bir öğrenci her gün ${p} sayfa kitap okuyor. ${g} sayfasını okuduğu ${t} sayfalık bir kitabı bitirmek için <b>en az</b> kaç gün daha okumalıdır?`,Math.ceil((t-g)/p))}
+];
+const TRIP=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15]];
+G.u88=[
+ d=>{const[a,b,c]=pick(TRIP),k=R(1,3);return NUM(`Dik kenarları ${a*k} cm ve ${b*k} cm olan dik üçgenin hipotenüsü kaç cm'dir?`,c*k)},
+ d=>{const[a,b,c]=pick(TRIP),k=R(1,3);return NUM(`Hipotenüsü ${c*k} cm, bir dik kenarı ${a*k} cm olan dik üçgenin diğer dik kenarı kaç cm'dir?`,b*k)},
+ d=>{const[a,b,c]=pick([[5,12,13],[6,8,10],[3,4,5],[9,12,15],[8,15,17]]);return NUM(`${c} m uzunluğundaki kurtarma merdiveni, alt ucu duvardan ${a} m uzakta olacak şekilde duvara dayanıyor. Merdivenin üst ucu yerden kaç m yüksektedir?`,b)},
+ d=>{const a=R(3,15),b=R(3,15);return NUM(`Kenar uzunlukları ${a} cm ve ${b} cm olan bir üçgenin üçüncü kenarı tam sayıdır. Üçüncü kenar <b>kaç farklı</b> değer alabilir?`,2*Math.min(a,b)-1)},
+ d=>{const a=R(3,9),b=R(3,9);const ok=`${a}, ${b}, ${Math.abs(a-b)+1}`;return MC(`Hangisi bir üçgenin kenar uzunlukları <b>olabilir</b>?`,ok,[`${a}, ${b}, ${a+b}`,`${a}, ${b}, ${a+b+2}`,`${a}, ${a+b+1}, ${b}`])},
+ d=>{const x=R(30,80),y=R(30,80);return NUM(`Bir üçgenin iki iç açısı ${x}° ve ${y}°'dir. Üçüncü köşedeki <b>dış açı</b> kaç derecedir?`,x+y)}
+];
+G.u89=[
+ d=>{const[a,b]=cop(1,6);const s=Math.min(a,b),l=Math.max(a,b),k=R(2,6);return NUM(`İki benzer üçgenden küçüğünün kenarlarının büyüğün kenarlarına oranı ${F(s,l)} olarak veriliyor. Küçük üçgenin bir kenarı ${s*k} cm ise büyük üçgende buna karşılık gelen kenar kaç cm'dir?`,l*k)},
+ d=>{const x=R(-6,6),y=R(-6,6),h=R(-5,5)||3,v=R(-5,5)||-2;const w=R(0,1);return NUM(`A(${fmt(x)}, ${fmt(y)}) noktası ${Math.abs(h)} birim ${h>0?'sağa':'sola'}, ${Math.abs(v)} birim ${v>0?'yukarı':'aşağı'} ötelenirse yeni noktanın ${w?'<b>apsisi</b>':'<b>ordinatı</b>'} kaç olur?`,w?x+h:y+v)},
+ d=>{const x=R(1,8)*sgn(),y=R(1,8)*sgn();const ax=R(0,1);const ok=ax?`(${fmt(x)}, ${fmt(-y)})`:`(${fmt(-x)}, ${fmt(y)})`;return MC(`A(${fmt(x)}, ${fmt(y)}) noktasının <b>${ax?'x':'y'} eksenine</b> göre yansımasının koordinatları nedir?`,ok,[`(${fmt(-x)}, ${fmt(-y)})`,ax?`(${fmt(-x)}, ${fmt(y)})`:`(${fmt(x)}, ${fmt(-y)})`,`(${fmt(y)}, ${fmt(x)})`])},
+ d=>{const h=R(1,3),s=R(2,4),k=R(3,8);return NUM(`Güneşli bir günde ${h} m boyundaki bir direğin gölgesi ${s} m'dir. Aynı anda gölgesi ${s*k} m olan bir ağacın boyu kaç m'dir?`,h*k)},
+ d=>{const k=R(2,4),p=R(10,30);return NUM(`Çevresi ${p} cm olan bir üçgenin kenarları ${k} katına çıkarılarak benzer bir üçgen çiziliyor. Yeni üçgenin çevresi kaç cm'dir?`,p*k)}
+];
+G.u810=[
+ d=>{const r=R(1,8),h=R(2,15);return NUM(`Taban yarıçapı ${r} cm, yüksekliği ${h} cm olan silindirin hacmi kaç cm³'tür? <small>(π = 3)</small>`,3*r*r*h)},
+ d=>{const a=R(2,10),h=R(2,15);return NUM(`Taban ayrıtı ${a} cm, yüksekliği ${h} cm olan kare dik prizmanın hacmi kaç cm³'tür?`,a*a*h)},
+ d=>{const a=R(2,12);return NUM(`Bir ayrıtı ${a} cm olan küpün yüzey alanı kaç cm²'dir?`,6*a*a)},
+ d=>{const r=R(1,10),h=R(2,20);return NUM(`Taban yarıçapı ${r} cm, yüksekliği ${h} cm olan silindirin <b>yanal alanı</b> kaç cm²'dir? <small>(π = 3)</small>`,6*r*h)},
+ d=>{const r=R(1,6),h=R(2,15);return NUM(`Hacmi ${3*r*r*h} cm³ olan silindir biçimindeki bir su tankının taban yarıçapı ${r} cm ise yüksekliği kaç cm'dir? <small>(π = 3)</small>`,h)},
+ d=>{const a=R(2,9),b=R(2,9),c=R(2,9);return NUM(`Boyutları ${a} m, ${b} m ve ${c} m olan dikdörtgenler prizması biçimindeki bir depo kaç m³ hacme sahiptir?`,a*b*c)}
+];
+/*GEN-END*/
+
+/* ---------- EKİP, HİKÂYE, ÜNİTELER ---------- */
+const TEAM={
+ kerem:{ad:'Kerem',rol:'Ekip lideri',bio:'On beş yıl itfaiyede çalıştı. En karışık anda bile sesi bir ton yükselmez; "önce nefes, sonra hesap" der.',bg:'#ff6b2c',suit:'#22343a',skin:'#d9a37c',hair:'#2b1d14',pitch:.75,rate:.95},
+ defne:{ad:'Defne',rol:'Acil durum doktoru',bio:'Mahsur kalanların nabzını ilk o tutar. Hesap yaparken dudaklarını kıpırdatır, kimse ona bunu söylemeye cesaret edemez.',bg:'#7cc7b2',suit:'#8f2f2f',skin:'#f0c5a4',hair:'#5a2a17',pitch:1.2,rate:1},
+ ozan:{ad:'Ozan',rol:'Kilit ve devre uzmanı',bio:'Hayatında açamadığı tek kilit, annesinin dolaptaki kurabiye kutusuymuş. Paneller onunla konuşur.',bg:'#ffcf4a',suit:'#2d3f6b',skin:'#b97c55',hair:'#121212',pitch:1,rate:1.08},
+ nil:{ad:'Nil',rol:'Rota ve harita uzmanı',bio:'Bir haritaya bakar, en kısa yolu çizer. Açıölçeri her zaman cebinde taşır.',bg:'#c8b6ff',suit:'#2f5d50',skin:'#e8b892',hair:'#1f1410',pitch:1.3,rate:1.02},
+ kilitci:{ad:'Kilitçi',rol:'Gizemli bilmece ustası',bio:'Kim olduğunu kimse bilmiyor. Bıraktığı her not aynı imzayla bitiyor.',bg:'#3a2a4a',suit:'#1a1a22',skin:'#ddd',hair:'#000',pitch:.55,rate:.88}
+};
+const DZ={oks:{t:'Oksijen seviyesi düşüyor.',b:'Oksijen'},su:{t:'Su seviyesi yükseliyor.',b:'Su kapanana kadar'},sog:{t:'İçerisi gittikçe soğuyor.',b:'Vücut ısısı'},pil:{t:'Telsizin pili azalıyor.',b:'Pil'},dum:{t:'Duman koridora yayılıyor.',b:'Temiz hava'},saat:{t:'Kilitçi\'nin saati işliyor.',b:'Kilitçi\'nin saati'}};
+const SEASON={5:{t:'Çaylak Kurtarıcı',s:'1. Sezon'},6:{t:'Saha Ekibi',s:'2. Sezon'},7:{t:'Uzman Kurtarıcı',s:'3. Sezon'},8:{t:'Kilitçi\'nin Sırrı',s:'4. Sezon'}};
+const U={
+5:[
+ {g:'u51',k:'Doğal Sayılar',th:'Sayılar ve Nicelikler',t:'Saat Kulesi',sc:'kule',who:'bekçi Rıza Amca',dz:'saat',n:'kerem',in:'Fırtına gecesi eski saat kulesinin demir kapısı sıkıştı ve bekçi Rıza Amca yukarıda kaldı. Kapının şifre paneli sadece basamakları doğru okuyana açılıyor.',out:'Kapı gıcırdayarak açıldı. Rıza Amca merdivenden inerken saatin tam on ikiyi vurduğunu gösterdi: "Kırk yıldır bu saati ben kurarım, bu gece de siz kurdunuz."'},
+ {g:'u52',k:'Toplama ve Çıkarma',th:'Sayılar ve Nicelikler',t:'Soğuk Hava Deposu',sc:'oda',who:'depo görevlisi Selin',dz:'sog',n:'defne',in:'Gece vardiyasındaki Selin, otomatik kapanan soğuk hava deposunda kaldı. Kapı paneli, sevkiyat defterindeki toplamlar doğru girilince açılıyor.',out:'Selin\'in parmakları buz gibiydi ama gülüyordu. Defne üstüne termal battaniyeyi sararken "Bir daha kapıya takoz koy" dedi.'},
+ {g:'u53',k:'Çarpma ve Bölme',th:'Sayılar ve Nicelikler',t:'Karlı Dağ Yolu',sc:'kar',who:'şoför Hasan Bey ve öğrenciler',dz:'sog',n:'nil',in:'Dağ yolunda kar bastırdı, bir okul servisi yolda kaldı. İçeride şoför Hasan Bey ve yedi öğrenci var. Yakıtı, suyu ve battaniyeleri doğru paylaştırmamız gerek.',out:'Kar küreme aracı yolu açtığında öğrenciler camlara yapışmış el sallıyordu. Hasan Bey herkesi tek tek sayıp tamam işareti verdi.'},
+ {g:'u54',k:'İşlem Önceliği ve Örüntüler',th:'İşlemlerle Cebirsel Düşünme',t:'Kilitçi\'nin İlk Mektubu',sc:'oda',who:'kütüphaneci Nermin Hanım',dz:'saat',n:'kilitci',in:'Sabah kütüphanenin kapısı içeriden kilitli bulundu; kütüphaneci Nermin Hanım arşiv odasında kalmış. Kapıda imzasız bir not var: "Örüntüyü gören kapıyı açar. Sırayı bozan, içeride kalır."',out:'Nermin Hanım çıkar çıkmaz notu buruşturmadı, dikkatle katladı. "Bu yazıyı tanıyorum" dedi ama kimin olduğunu söylemedi.'},
+ {g:'u55',k:'Kesirler',th:'Sayılar ve Nicelikler',t:'Pastanenin Kileri',sc:'oda',who:'pasta ustası Mahmut',dz:'sog',n:'ozan',in:'Bayram öncesi pastanenin şifreli kiler kapısı bozuldu ve usta Mahmut içeride kaldı. Panel, tarif defterindeki kesirleri eşleştirmeden açılmıyor.',out:'Mahmut Usta dışarı çıkınca ilk iş ekibe birer dilim baklava uzattı: "Sekizde bir değil, koca bir dilim. Hak ettiniz."'},
+ {g:'u56',k:'Kesirlerle İşlemler',th:'Sayılar ve Nicelikler',t:'Sel Gecesi',sc:'sel',who:'Ayşe Teyze ve torunu',dz:'su',n:'kerem',in:'Gece yağan sağanak dereyi taşırdı; Ayşe Teyze ve torunu evin çatısına çıktı. Botun yükünü kesirlerle hesaplamazsak bot dengesini kaybeder.',out:'Bot kıyıya yanaştığında torun, Ayşe Teyze\'nin elini hiç bırakmamıştı. Kerem şapkasını çıkarıp ikisine de sarıldı.'},
+ {g:'u57',k:'Ondalık Gösterim ve Yüzdeler',th:'Sayılar ve Nicelikler',t:'Teleferikte Mahsur',sc:'teleferik',who:'fotoğrafçı Emre ve iki turist',dz:'pil',n:'ozan',in:'Sert rüzgâr teleferiği hattın ortasında durdurdu. Kabinde fotoğrafçı Emre ve iki turist var. Yedek motorun ayarları ondalık sayılarla yapılıyor.',out:'Kabin istasyona süzülürken Emre fotoğraf makinesini kaldırdı. "Bu kareyi kimseye satmam" dedi; karede kurtarma ekibi vardı.'},
+ {g:'u58',k:'Açılar, Üçgen ve Dörtgen',th:'Geometrik Şekiller',t:'Mağaradaki İzciler',sc:'magara',who:'dört izci',dz:'oks',n:'nil',in:'Dört izci mağarada keşif yaparken giriş tavanından taşlar düştü. İçeri ancak açıları doğru okuyarak, Nil\'in haritasındaki dönemeçlerden geçerek ulaşabiliriz.',out:'İzcilerin en küçüğü pusulasını Nil\'e uzattı. "Sizde daha iyi çalışıyor" dedi. Nil pusulayı geri verdi: "Asıl iş, onu okumayı bilmekte."'},
+ {g:'u59',k:'Uzunluk, Çevre ve Alan',th:'Geometrik Nicelikler',t:'Çit Labirenti',sc:'labirent',who:'bahçıvan Yusuf',dz:'saat',n:'kilitci',in:'Kilitçi bu kez şehir parkındaki çit labirentini kapattı; içeride bahçıvan Yusuf var. Her kapının üstünde bir çevre ya da alan sorusu yazıyor.',out:'Labirentin ortasında yeni bir not bulundu: "Hızlısınız. Ama ben daha büyük odalar da kurarım." Yusuf, notun yanına bir gül bırakıldığını fark etti.'},
+ {g:'u510',k:'Veri ve Olasılık',th:'Veri ve Olasılık',t:'Kayıp Sinyal',sc:'kule',who:'araştırmacı Zehra Hanım',dz:'pil',n:'defne',in:'Dağdaki gözlem istasyonundan son sinyal üç gün önce geldi. Kayıt defterindeki tabloları okuyarak araştırmacı Zehra Hanım\'ın hangi rotayı izlediğini bulacağız.',out:'Zehra Hanım bir kayalığın altında, defterine not alırken bulundu. "Verilerimi kaybetmedim ya?" diye sordu önce. Defne güldü: "Önce sen, sonra veriler."'}
+],
+6:[
+ {g:'u61',k:'Üslü İfadeler ve İşlem Önceliği',th:'Sayılar ve Nicelikler',t:'Eski Banka Kasası',sc:'oda',who:'gece bekçisi Cemil',dz:'oks',n:'ozan',in:'Eski bir banka binasının kasa dairesinde gece bekçisi Cemil mahsur kaldı. Zaman kilidi, kuvvetleri doğru hesaplayana açılıyor; kasada hava sınırlı.',out:'Kasa kapısı ağır ağır açıldığında Cemil çoktan kasadaki taburede uyuyakalmıştı. Ozan onu uyandırmaya kıyamadı.'},
+ {g:'u62',k:'Bölünebilme Kuralları',th:'Sayılar ve Nicelikler',t:'Kargo Gemisi',sc:'gemi',who:'tayfa Murat',dz:'su',n:'nil',in:'Limandaki kargo gemisinin ambarına su sızıyor ve tayfa Murat içeride kaldı. Konteyner kodları bölünebilme kurallarıyla şifrelenmiş.',out:'Murat güverteye çıktığında kaptan onu kucakladı. Nil, ambar kapağındaki sayıların hepsinin dokuza bölündüğünü fark edip gülümsedi.'},
+ {g:'u63',k:'Asal Sayılar, EBOB ve EKOK',th:'Sayılar ve Nicelikler',t:'Saat Ustasının Dükkânı',sc:'oda',who:'saat ustası Kemal Bey',dz:'saat',n:'kilitci',in:'Kilitçi, saat ustası Kemal Bey\'i dükkânına kilitledi. Duvardaki dişliler aynı anda dönene kadar kapı açılmıyor; EBOB ve EKOK olmadan bu iş olmaz.',out:'Kemal Bey dişlilere bakarken "Bu düzeneği kuran usta biri" dedi. "Benim çırağım olsa gurur duyardım. Belki de bir zamanlar öyleydi."'},
+ {g:'u64',k:'Tam Sayılar',th:'Sayılar ve Nicelikler',t:'Donmuş Göl',sc:'kar',who:'iki balıkçı',dz:'sog',n:'kerem',in:'Donmuş gölün ortasındaki balıkçı kulübesinde iki balıkçı kaldı ve buz çatırdıyor. Termometre ile derinlik ölçerdeki eksi değerleri doğru okumak zorundayız.',out:'Kerem son balıkçıyı kıyıya çektiği anda arkada buz çatladı. Kimse konuşmadı; sadece herkes derin bir nefes aldı.'},
+ {g:'u65',k:'Kesirlerle İşlemler',th:'Sayılar ve Nicelikler',t:'Su Kulesi',sc:'sel',who:'bakım görevlisi Hülya',dz:'su',n:'defne',in:'Mahallenin su kulesindeki bakım görevlisi Hülya, vana odasında kaldı ve su yükseliyor. Vanalar, kesirlerle verilen oranlarda açılıp kapanıyor.',out:'Son vana kapanınca su sesi kesildi. Hülya ıslak tulumuyla dışarı çıktı ve ekibe "Kesirlerden hiç bu kadar memnun kalmamıştım" dedi.'},
+ {g:'u66',k:'Ondalık İşlemler ve Oran',th:'Sayılar ve Nicelikler',t:'Panoramik Asansör',sc:'asansor',who:'asansördeki altı kişi',dz:'pil',n:'ozan',in:'Elektrik kesilince alışveriş merkezinin panoramik asansörü dördüncü katta kaldı. İçerideki altı kişiyi indirmek için jeneratör ondalık değerlerle ayarlanmalı.',out:'Asansör zemine indiğinde içeriden alkış sesi geldi. Küçük bir kız Ozan\'a kâğıttan bir madalya uzattı.'},
+ {g:'u67',k:'Cebirsel İfadeler',th:'İşlemlerle Cebirsel Düşünme',t:'Laboratuvarın Kapısı',sc:'oda',who:'öğretmen Leyla Hanım',dz:'saat',n:'kilitci',in:'Kilitçi, fen öğretmeni Leyla Hanım\'ı okul laboratuvarına kilitledi. Kapı panelinde harflerle yazılmış ifadeler var; harflerin değerini bulmadan açılmıyor.',out:'Leyla Hanım panelin altında küçük bir kazı fark etti: "Bu odada bir zamanlar ben de ders gördüm." Kilitçi bu okulun öğrencisi miydi?'},
+ {g:'u68',k:'Açılar ve Alan',th:'Geometrik Nicelikler',t:'Yırtılan Çatı',sc:'kule',who:'okul görevlisi Bayram Amca',dz:'pil',n:'nil',in:'Fırtına okulun spor salonunun çatısını yırttı ve Bayram Amca çatı arasında kaldı. Yeni brandanın alanını doğru hesaplarsak delikleri kapatıp ona ulaşabiliriz.',out:'Bayram Amca aşağı indiğinde ilk işi kırılan basketbol potasını sormak oldu. Nil "Onu da ölçtük, yarın yenisi gelir" dedi.'},
+ {g:'u69',k:'Hacim ve Sıvı Ölçme',th:'Geometrik Nicelikler',t:'Akvaryum Tüneli',sc:'sel',who:'bakıcı Deniz',dz:'su',n:'defne',in:'Şehir akvaryumunun cam tünelinde çatlak var ve bakıcı Deniz içeride. Tankların hacmini bilmeden suyu güvenle boşaltamayız.',out:'Deniz tünelden çıkarken bir köpekbalığı camın arkasından onu izliyordu. "Merak etme" dedi Deniz, "senin evin de sağlam kalacak."'},
+ {g:'u610',k:'Veri ve Olasılık',th:'Veriden Olasılığa',t:'Kilitçi\'nin Defteri',sc:'oda',who:'kayıp bilgiler',dz:'saat',n:'kerem',in:'Kilitçi\'nin aceleyle bıraktığı bir defter bulduk. İçinde ortalamalar, ölçümler ve zar atışları var. Çözersek bir sonraki hedefini önceden öğrenebiliriz.',out:'Defterin son sayfasında bir metro hattı çizilmişti. Kerem telsizi açtı: "Ekip, yarın tünellere iniyoruz."'}
+],
+7:[
+ {g:'u71',k:'Tam Sayılarla İşlemler',th:'Sayılar ve Nicelikler',t:'Metro Tüneli',sc:'tunel',who:'makinist Okan ve yolcular',dz:'dum',n:'ozan',in:'Arıza yüzünden son metro seferi tünelin ortasında durdu ve havalandırma çalışmıyor. Makinist Okan\'ın kontrol paneli artı ve eksi gerilimlerle çalışıyor.',out:'Tren son istasyona kadar ağır ağır ilerledi. Okan, "Eksi ile eksinin artı ettiğini hiç bu kadar sevmemiştim" diye güldü.'},
+ {g:'u72',k:'Rasyonel Sayılar',th:'Sayılar ve Nicelikler',t:'Rasathane Kubbesi',sc:'kule',who:'gökbilimci Aslı',dz:'sog',n:'nil',in:'Dağdaki rasathanenin kubbesi sıkıştı; gökbilimci Aslı ve iki öğrencisi içeride kaldı. Kubbe motoru devirli ondalıklarla konuşuyor.',out:'Kubbe açıldığında gökyüzü yıldızlarla doluydu. Aslı teleskobu ekibe çevirdi: "Size bir kuyruklu yıldız borçluyum."'},
+ {g:'u73',k:'Rasyonel Sayılarla İşlemler',th:'Sayılar ve Nicelikler',t:'Satranç Kulübü',sc:'oda',who:'kulüp başkanı Tarık Bey',dz:'saat',n:'kilitci',in:'Turnuvadan önce kulüp başkanı Tarık Bey ortadan kayboldu ve Kilitçi\'nin satranç odasında bulundu. Her taşın altına bir rasyonel sayı işlemi saklanmış.',out:'Tarık Bey satranç tahtasındaki son hamleyi gösterdi: "Şah değil, pat. Kilitçi kazanmak istemiyor. Görülmek istiyor."'},
+ {g:'u74',k:'Cebirsel İfadeler ve Örüntüler',th:'İşlemlerle Cebirsel Düşünme',t:'Dumanlı Atölye',sc:'oda',who:'atölye çalışanları',dz:'dum',n:'kerem',in:'Bir tekstil atölyesinde alarm çaldı ve duman koridoru kapladı. Havalandırma kapaklarının kodları cebirsel ifadelerle yazılmış.',out:'Son kapak açılınca duman bir anda çekildi. Atölye sahibi Kerem\'in elini sıktı: "Bu kodları yazan ben değildim ama artık öğreneceğim."'},
+ {g:'u75',k:'Denklemler',th:'İşlemlerle Cebirsel Düşünme',t:'Dev Terazi',sc:'oda',who:'kuyumcu Nazan Hanım',dz:'saat',n:'kilitci',in:'Kilitçi, kuyumcu Nazan Hanım\'ı dev bir terazinin ortasındaki odaya kilitledi. Kefeler dengelenince kapı açılıyor; her denge bir denklem demek.',out:'Terazi dengeye geldiğinde kefede bir anahtar belirdi. Üstünde tek kelime yazıyordu: "Adalet." Nazan Hanım anahtarı ekibe verdi.'},
+ {g:'u76',k:'Oran ve Orantı',th:'Sayılar ve Nicelikler',t:'Çığdan Sonra',sc:'kar',who:'üç dağcı',dz:'sog',n:'nil',in:'Üç dağcı çığdan sonra kampa dönemedi. Elimizde yalnızca ölçekli bir harita ve yarım kalmış bir not var.',out:'Dağcılar kar mağarası kazıp beklemişti. Ekip lideri Nil\'e haritayı uzattı: "Ölçeği yanlış okumuşuz. Bir daha asla."'},
+ {g:'u77',k:'Yüzdeler',th:'Sayılar ve Nicelikler',t:'Kepenkler İndi',sc:'oda',who:'güvenlik görevlisi Ferhat ve iki çocuk',dz:'pil',n:'ozan',in:'Alarm sistemi arızalanınca büyük mağazanın kepenkleri indi; içeride güvenlik görevlisi Ferhat ve kaybolan iki çocuk var. Sistem sadece yüzde hesaplarıyla açılıyor.',out:'Çocuklar annelerine koşarken Ferhat, Ozan\'a dönüp fısıldadı: "Bir dahaki indirim gününde nöbeti başkası tutsun."'},
+ {g:'u78',k:'Doğrular, Açılar ve Çokgenler',th:'Geometrik Şekiller',t:'Deniz Feneri',sc:'kule',who:'fener bekçisi Hakan',dz:'pil',n:'nil',in:'Fırtınalı gecede deniz fenerinin bekçisi Hakan\'dan haber alınamıyor. Fenerin dönen aynası açılarla ayarlanmadan gemilere yol gösteremez.',out:'Fenerin ışığı yeniden denize yayıldığında uzaktaki bir balıkçı teknesi üç kez korna çaldı. Hakan "Teşekkür ediyorlar" dedi.'},
+ {g:'u79',k:'Çember ve Daire',th:'Geometrik Nicelikler',t:'Dönme Dolap',sc:'teleferik',who:'Elif ve kardeşi',dz:'pil',n:'defne',in:'Lunaparkın dönme dolabı en tepede kilitlendi; en üst kabinde Elif ve kardeşi var. Çarkın yaylarını hesaplayıp doğru açıyla döndürmeliyiz.',out:'Kabin yere indiğinde Elif\'in kardeşi "Bir tur daha!" diye bağırdı. Defne ikisine birer pamuk şeker aldı.'},
+ {g:'u710',k:'Veri Analizi',th:'İstatistiksel Araştırma Süreci',t:'Arşiv Odası',sc:'oda',who:'arşiv memuru Sevgi Hanım',dz:'saat',n:'kilitci',in:'Kilitçi, arşiv memuru Sevgi Hanım\'ı istatistik dosyalarıyla dolu bir odaya kapattı. Ortancayı bulan çekmeceyi açıyor.',out:'Son çekmecede eski bir gazete kupürü vardı: "Mühendis Selim, kurtarma çalışmasına geç kaldı." Kilitçi\'nin adı Selim olabilir mi?'}
+],
+8:[
+ {g:'u81',k:'Çarpanlar ve Katlar',th:'Sayılar ve İşlemler',t:'Dev Dişliler',sc:'kule',who:'belediye mühendisi Sinan Bey',dz:'saat',n:'kilitci',in:'Kilitçi oyunu büyüttü: saat kulesinin dev dişlileri arasında belediye mühendisi Sinan Bey var. Dişliler çarpanlar ve katlarla senkronize edilmiş.',out:'Sinan Bey kurtulduğunda dişlilerin arasında bir fotoğraf bulduk: genç bir mühendis, yanında küçük bir kız. Arkasında "Selim ve Meltem" yazıyordu.'},
+ {g:'u82',k:'Üslü İfadeler',th:'Sayılar ve İşlemler',t:'Uzay Simülatörü',sc:'kule',who:'eğitmen Gökhan ve beş öğrenci',dz:'oks',n:'ozan',in:'Bilim merkezinin uzay simülatörü kilitlendi; içeride eğitmen Gökhan ve beş öğrenci var. Bilgisayar sadece üslü ifadeler ve bilimsel gösterimle konuşuyor.',out:'Simülatörden çıkan öğrencilerden biri "Gerçek astronotlar da böyle mi hesap yapıyor?" diye sordu. Ozan "Daha hızlısını" dedi.'},
+ {g:'u83',k:'Kareköklü İfadeler',th:'Sayılar ve İşlemler',t:'Antik Kent Kazısı',sc:'magara',who:'arkeolog Meryem Hanım',dz:'oks',n:'nil',in:'Arkeolog Meryem Hanım kazı alanındaki yer altı odasına düştü. Duvardaki kare taşların kenarları kareköklerle işaretlenmiş.',out:'Meryem Hanım yukarı çıkarken elinde bir mozaik parçası vardı. "Bunu yapanlar da karekökü biliyordu" dedi gözleri parlayarak.'},
+ {g:'u84',k:'Olasılık',th:'Veri İşleme',t:'Şans Odası',sc:'oda',who:'oyun tasarımcısı Ercan',dz:'saat',n:'kilitci',in:'Kilitçi, oyun tasarımcısı Ercan\'ı şans odasına kilitledi. Her kapının ardında bir olasılık var; burada tahmin değil, hesap kazandırır.',out:'Ercan dışarı çıkınca titreyen sesle anlattı: "Bana bir şey söyledi. Kızı Meltem yıllar önce bir selde kaybolmuş. Kurtarma ekibi geç kalmış."'},
+ {g:'u85',k:'Cebirsel İfadeler ve Özdeşlikler',th:'Cebir',t:'Baraj Kapakları',sc:'sel',who:'teknisyen Gül',dz:'su',n:'kerem',in:'Yoğun yağışın ardından barajın kontrol odasında teknisyen Gül kaldı ve su seviyesi yükseliyor. Kapak sistemi özdeşliklerle kodlanmış.',out:'Kapaklar açılıp su kontrollü akmaya başlayınca Gül\'ün ilk sözü "Aşağıdaki köyler?" oldu. Kerem başını salladı: "Hepsi güvende."'},
+ {g:'u86',k:'Doğrusal Denklemler ve Eğim',th:'Cebir',t:'Rüzgâr Türbini',sc:'kule',who:'teknisyen Barış',dz:'pil',n:'ozan',in:'Rüzgâr türbininin tepesindeki bakım odasında teknisyen Barış mahsur kaldı. İniş rayının eğimini hesaplamadan aşağı inemez.',out:'Barış yere ayak bastığında rüzgâr dinmişti. Türbin yeniden dönmeye başlayınca şehrin ışıkları birer birer yandı.'},
+ {g:'u87',k:'Eşitsizlikler',th:'Cebir',t:'Lazer Izgarası',sc:'oda',who:'ekip arkadaşımız Ozan',dz:'saat',n:'kerem',in:'Kilitçi, ekipten Ozan\'ı kaçırdı! Ozan bir hücrede, etrafında lazer ızgarası var. Izgara eşitsizliklerle çalışıyor. Bu kez kurtaracağımız kişi bizden biri.',out:'Ozan hücreden çıkar çıkmaz ilk sözü "Kilitçi bana zarar vermedi" oldu. "Sadece konuştu. Son odaya gelmemizi istiyor."'},
+ {g:'u88',k:'Üçgenler',th:'Geometri ve Ölçme',t:'Asma Köprü',sc:'teleferik',who:'iki yürüyüşçü',dz:'pil',n:'nil',in:'Kanyonun üzerindeki asma köprünün halatı koptu; iki yürüyüşçü ortada kaldı. Pisagor bağıntısı olmadan doğru uzunlukta halat atamayız.',out:'Yürüyüşçüler kayalığa ulaştığında halat tam yerine oturmuştu. Nil ölçüsünü bir kez daha kontrol etti; bir santim bile sapma yoktu.'},
+ {g:'u89',k:'Eşlik, Benzerlik ve Dönüşüm',th:'Geometri ve Ölçme',t:'Ayna Labirenti',sc:'labirent',who:'Kilitçi\'nin izleri',dz:'saat',n:'defne',in:'Kilitçi\'nin saklandığı ayna labirentine girdik. Yansımalar ve benzer üçgenler bize gerçek kapıyı gösterecek.',out:'Labirentin çıkışında aynalardan birinin arkasında küçük bir kızın çizdiği resim asılıydı: dört kurtarıcı ve bir çocuk. Altında "Babam ve arkadaşları" yazıyordu.'},
+ {g:'u810',k:'Geometrik Cisimler',th:'Geometri ve Ölçme',t:'Son Oda',sc:'oda',who:'Kilitçi',dz:'su',n:'kerem',in:'Kilitçi\'nin son odası bir su deposunun içinde. Bu kez kilitlenen kişi kendisi; depo doluyor ve onu kurtarabilecek tek ekip biziz. Mektubunda tek satır var: "Ben yetişemedim. Siz yetişin."',out:'Selim Bey dışarı çıktığında uzun süre konuşamadı. Sonunda "Bu odaları bir ekip bulmak için kurdum" dedi. "Matematikle bir saniye bile kazanan, birini kurtarır." O günden sonra ekibin eğitmeni oldu. Akıl Odaları artık bir okul.'}
+]};
+const LV=[
+ {ad:'Isınma Kilidi',n:5,per:60,can:3,d:[1,3]},
+ {ad:'Seri Kilit',n:5,per:50,can:3,seri:3,d:[2,5]},
+ {ad:'Zamana Karşı',n:6,total:200,can:3,d:[3,6]},
+ {ad:'Hassas Panel',n:5,per:60,can:2,d:[5,8]},
+ {ad:'Çift Kilit',n:6,per:50,can:3,d:[6,9]},
+ {ad:'Kurtarma Anı',n:7,total:300,can:3,d:[7,10],fin:true}
+];
+const LINE=[
+ u=>`Panel yanıp sönüyor. İçeride ${u.who} var, ilk kilidi birlikte açalım. Acele etme, önce soruyu oku.`,
+ u=>`Kapı açıldı ama koridor ikinci bir panele çıkıyor. Bu kilit, en az üç doğruyu üst üste istiyor.`,
+ u=>`${DZ[u.dz].t} Bu kapıyı süre bitmeden açmalıyız. Hızlı ama dikkatli.`,
+ u=>`Bu panel hatalara pek tahammül etmiyor. İki yanlışta sistem kendini kilitler.`,
+ u=>`Sesini duyuyorum! Arada iki kat kilit var, biraz daha dayan.`,
+ u=>`Son kilit. ${DZ[u.dz].t} Bütün ekip sana güveniyor.`
+];
+const HINT={u51:'Basamak değeri = rakam × basamağın değeri. Yuvarlarken bakılan basamağın sağındaki rakam 5 ya da daha büyükse yukarı yuvarlanır.',u52:'Eksik toplananı bulmak için toplamdan bilinen toplananı çıkar. Tahminde önce sayıları yuvarla, sonra işlemi yap.',u53:'Bölünen = bölen × bölüm + kalan. Kalan her zaman bölenden küçüktür. "En az kaç araç" sorularında artan kişiler için de bir araç gerekir.',u54:'Önce parantez, sonra çarpma ve bölme (soldan sağa), en son toplama ve çıkarma. Örüntüde ardışık terimler arasındaki farka bak.',u55:'Pay ve paydayı aynı sayıyla çarpınca denk kesir oluşur. Tam sayılı kesri bileşik kesre çevirmek için: tam × payda + pay.',u56:'Paydaları eşit kesirlerde paylar toplanır ya da çıkarılır, payda aynen kalır. Bir çokluğun a/b kadarı: çokluk ÷ b × a.',u57:'Paydası 10, 100, 1000 olan kesirler ondalık gösterimle yazılır. %p, paydası 100 olan p/100 kesridir.',u58:'Üçgenin iç açıları toplamı 180°, dörtgeninki 360°. Dar açı 90°\'den küçük, geniş açı 90° ile 180° arasındadır.',u59:'Dikdörtgende çevre = 2 × (kısa kenar + uzun kenar), alan = kısa kenar × uzun kenar. 1 m = 100 cm, 1 km = 1000 m.',u510:'Tablodaki değerleri dikkatle oku; fark için büyükten küçüğü çıkar. Kesin olay her zaman, imkânsız olay hiçbir zaman gerçekleşmez.',u61:'aⁿ, a sayısının n kez kendisiyle çarpımıdır. İşlem sırası: parantez → üs → çarpma/bölme → toplama/çıkarma.',u62:'3 ve 9: rakamlar toplamı 3\'e ya da 9\'a bölünmeli. 4: son iki basamak 4\'e bölünmeli. 5: son rakam 0 ya da 5. 10: son rakam 0.',u63:'EBOB: ortak bölenlerin en büyüğü (eşit parçalara ayırma). EKOK: ortak katların en küçüğü (yeniden buluşma).',u64:'Mutlak değer, sayının sıfıra uzaklığıdır ve negatif olmaz. Sayı doğrusunda sağa gittikçe sayılar büyür.',u65:'Farklı paydalarda önce paydaları eşitle. Çarpmada pay × pay, payda × payda. Bölmede ikinci kesri ters çevirip çarp.',u66:'Ondalık çarpmada çarpanların virgülden sonraki basamak sayıları toplanır. Oran a/b biçiminde yazılır; sıra önemlidir.',u67:'Değer bulurken harfin yerine sayıyı koy. Benzer terimler (aynı harfli) toplanırken katsayılar toplanır.',u68:'Üçgenin alanı = taban × yükseklik ÷ 2. Paralelkenarın alanı = taban × yükseklik. Komşu bütünler açıların toplamı 180°, ters açılar eşittir.',u69:'Dikdörtgenler prizmasının hacmi = en × boy × yükseklik. 1 L = 1 dm³ = 1000 cm³, 1 L = 1000 mL.',u610:'Aritmetik ortalama = toplam ÷ veri sayısı. Açıklık = en büyük − en küçük. Olasılık = istenen durum ÷ tüm durumlar.',u71:'Aynı işaretli iki sayının çarpımı pozitif, zıt işaretlilerinki negatiftir. (−a)ⁿ: n çiftse pozitif, tekse negatif. −aⁿ ise her zaman negatiftir.',u72:'0,(a) = a/9, 0,(ab) = ab/99. Negatif sayılarda sıfırdan uzaklaştıkça sayı küçülür: −1/2 > −3/4.',u73:'Rasyonel sayılarda işaret kuralları tam sayılardaki gibidir. Bölmede ikinci sayının çarpmaya göre tersiyle çarp.',u74:'Genel terim kuralında n yerine terimin sırasını yaz. Dağılma özelliği: a(b + c) = ab + ac.',u75:'Denklemin iki tarafına aynı işlem yapılır; bilinmeyeni yalnız bırak. Bulduğun sayıyı yerine koyarak kontrol et.',u76:'Doğru orantıda oran sabittir: biri artarsa diğeri de artar. Ters orantıda çarpım sabittir: işçi artarsa gün azalır.',u77:'%p zam: fiyat × (100 + p) ÷ 100. %p indirim: fiyat × (100 − p) ÷ 100. a, b\'nin yüzde kaçı: a ÷ b × 100.',u78:'Tümler açılar 90°, bütünler açılar 180°. n kenarlı çokgende iç açılar toplamı (n − 2) × 180°, dış açılar toplamı 360°. Köşegen sayısı n(n − 3) ÷ 2.',u79:'π = 3 al. Çemberin çevresi 2πr, dairenin alanı πr². Yay uzunluğu = çevre × α ÷ 360.',u710:'Ortanca: veriler sıralanınca ortadaki değer (veri sayısı çiftse ortadaki ikisinin ortalaması). Tepe değer: en çok tekrar eden değer.',u81:'Pozitif bölen sayısı: asal çarpanların üslerini birer artırıp çarp. EBOB × EKOK = iki sayının çarpımı.',u82:'aᵐ · aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐ·ⁿ, a⁻ⁿ = 1/aⁿ. Bilimsel gösterim: 1 ≤ a < 10 olmak üzere a × 10ⁿ.',u83:'√(a²) = a. √(a²·b) = a√b. Aynı kökler toplanırken katsayılar toplanır: 2√3 + 5√3 = 7√3.',u84:'Olasılık = istenen çıktı sayısı ÷ tüm çıktı sayısı. Değeri 0 ile 1 arasındadır.',u85:'(a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b², a² − b² = (a − b)(a + b).',u86:'Eğim = dikey değişim ÷ yatay değişim. y = mx + n doğrusunda m eğim, n ise doğrunun y eksenini kestiği noktanın ordinatıdır.',u87:'Eşitsizliğin iki tarafı negatif bir sayıyla çarpılır ya da bölünürse eşitsizliğin yönü değişir.',u88:'Dik üçgende a² + b² = c² (c hipotenüs). Bir üçgende her kenar, diğer iki kenarın farkından büyük, toplamından küçüktür.',u89:'Benzer şekillerde kenarlar ve çevre aynı oranla büyür. Öteleme: sağ/sol x\'i, yukarı/aşağı y\'yi değiştirir. x eksenine göre yansıma: (a, b) → (a, −b).',u810:'π = 3 al. Silindirin hacmi πr²h, yanal alanı 2πrh. Küpün yüzey alanı 6a². Prizmanın hacmi = taban alanı × yükseklik.'};
+const PROLOG='Hoş geldin çaylak. Biz Akıl Odaları Kurtarma Ekibiyiz. Bir kapı kilitlendiğinde, bir asansör durduğunda, biri bir yerde mahsur kaldığında bizi çağırırlar. Bizim kilitlerimiz matematikle açılır. Son zamanlarda kendine Kilitçi diyen biri insanları şifreli odalara kapatıyor. Onu da bulacağız. Hazırsan ilk göreve çıkıyoruz.';
+
+/* ---------- KAYIT ---------- */
+const KEY='akilodalari.v1';
+const DEF=()=>({st:{},xp:0,snd:1,read:0,tch:0,name:'',seen:0,grade:5});
+let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=DEF()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const lid=(g,u,l)=>`${g}-${u}-${l}`;
+const stars=(g,u,l)=>S.st[lid(g,u,l)]||0;
+function open(g,u,l){if(S.tch)return true;if(u===0&&l===0)return true;if(l>0)return stars(g,u,l-1)>0;return stars(g,u-1,5)>0}
+const unitDone=(g,u)=>stars(g,u,5)>0;
+const RANKS=[[0,'Çaylak'],[300,'Gönüllü'],[900,'Kurtarıcı'],[2000,'Uzman Kurtarıcı'],[3500,'Ekip Lideri'],[5500,'Efsane Kurtarıcı']];
+function rank(){let i=0;RANKS.forEach((r,k)=>{if(S.xp>=r[0])i=k});const nx=RANKS[i+1];return{n:RANKS[i][1],p:nx?(S.xp-RANKS[i][0])/(nx[0]-RANKS[i][0]):1,nx:nx?nx[0]:null}}
+const totalStars=()=>Object.values(S.st).reduce((a,b)=>a+b,0);
+
+/* ---------- SES ---------- */
+let AC=null;
+function beep(type){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq=type==='ok'?[[660,.08],[880,.12]]:type==='no'?[[220,.18],[160,.22]]:type==='win'?[[523,.1],[659,.1],[784,.1],[1046,.25]]:[[440,.05]];let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type==='no'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9})}catch(e){}}
+const TTS={v:null,init(){try{const f=()=>{const vs=speechSynthesis.getVoices();this.v=vs.find(x=>/^tr/i.test(x.lang))||null};f();speechSynthesis.onvoiceschanged=f}catch(e){}},
+ say(text,who){if(!S.snd)return;const c0=TEAM[who]||{};try{if(window.AndroidTTS&&AndroidTTS.ready()){AndroidTTS.speak(text,c0.pitch||1,c0.rate||1);return}}catch(e){}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';if(this.v)u.voice=this.v;const c=TEAM[who]||{};u.pitch=c.pitch||1;u.rate=c.rate||1;speechSynthesis.speak(u)}catch(e){}},
+ stop(){try{if(window.AndroidTTS)AndroidTTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}};
+TTS.init();
+const LOC=w=>{const v=(w.match(/[aeıioöuü]/g)||['e']).pop();const front='eiöü'.includes(v);const hard=/[çfhkpsşt]$/.test(w);return(hard?'t':'d')+(front?'e':'a')};
+function speakable(html){let s=html.replace(/<span class="fr"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,(m,a,b)=>{const nb=/^\d+$/.test(b)?numTr(+b):b;const last=nb.split(' ').pop();return ` ${nb}${/^\d+$/.test(b)?LOC(last):' bölü'} ${a} `});
+ s=s.replace(/<sup>([^<]*)<\/sup>/g,' üssü $1 ').replace(/<span class="ov">([^<]*)<\/span>/g,'$1 devirli').replace(/<br>/g,'. ').replace(/<tr>/g,'. ').replace(/<\/t[dh]>/g,', ').replace(/<[^>]+>/g,' ');
+ return s.replace(/√/g,' karekök ').replace(/×/g,' çarpı ').replace(/÷/g,' bölü ').replace(/ − /g,' eksi ').replace(/−/g,' eksi ').replace(/\+/g,' artı ').replace(/=/g,' eşittir ').replace(/≤/g,' küçük eşit ').replace(/≥/g,' büyük eşit ').replace(/ < /g,' küçüktür ').replace(/ > /g,' büyüktür ').replace(/%/g,' yüzde ').replace(/°/g,' derece').replace(/cm²/g,' santimetrekare').replace(/cm³/g,' santimetreküp').replace(/m²/g,' metrekare').replace(/m³/g,' metreküp').replace(/\?/g,' soru işareti ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ')}
+
+/* ---------- ÇİZİMLER ---------- */
+function avatar(k,id){const c=TEAM[k];id=id||k+Math.random().toString(36).slice(2,6);
+ if(k==='kilitci')return `<svg class="av" viewBox="0 0 120 120"><defs><clipPath id="c${id}"><circle cx="60" cy="60" r="58"/></clipPath></defs><g clip-path="url(#c${id})"><rect width="120" height="120" fill="${c.bg}"/><path d="M10 120c6-34 26-44 50-44s44 10 50 44z" fill="#14121a"/><path d="M28 60c0-30 14-44 32-44s32 14 32 44l6 30H22z" fill="#1d1a24"/><ellipse cx="60" cy="62" rx="22" ry="25" fill="#e9e4da"/><path d="M44 58q6-6 12 0q-6 4-12 0zM64 58q6-6 12 0q-6 4-12 0z" fill="#1d1a24"/><path d="M50 78q10 6 20 0" stroke="#1d1a24" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M60 40v10" stroke="#b9a7d6" stroke-width="2"/><circle cx="60" cy="38" r="3" fill="#b9a7d6"/></g></svg>`;
+ const hair={kerem:`<path d="M37 54c0-20 10-30 23-30s23 10 23 30l-4-8c-6-6-32-6-38 0z" fill="${c.hair}"/><path d="M33 50c0-22 12-32 27-32s27 10 27 32l5 3H28z" fill="#f2efe6"/><path d="M33 50h54l5 3H28z" fill="#d94e1d"/><rect x="56" y="18" width="8" height="32" rx="3" fill="#d94e1d"/>`,
+  defne:`<path d="M34 64c-6-30 10-42 26-42s32 12 26 42l-2 26H36z" fill="${c.hair}"/>`,
+  ozan:`<path d="M38 50c-2-18 10-28 22-28s24 8 22 28c-4-8-10-12-22-12s-18 4-22 12z" fill="${c.hair}"/><circle cx="44" cy="34" r="7" fill="${c.hair}"/><circle cx="56" cy="28" r="8" fill="${c.hair}"/><circle cx="70" cy="30" r="8" fill="${c.hair}"/><path d="M36 56a24 26 0 0 1 48 0" stroke="#1b1b1b" stroke-width="4" fill="none"/><rect x="31" y="52" width="9" height="14" rx="4" fill="#1b1b1b"/><path d="M36 64q4 14 16 14" stroke="#1b1b1b" stroke-width="2.5" fill="none"/><circle cx="53" cy="78" r="3" fill="#ff6b2c"/>`,
+  nil:`<path d="M38 52c-2-18 8-28 22-28s24 10 22 28c-6-10-18-12-22-12s-16 2-22 12z" fill="${c.hair}"/><circle cx="80" cy="36" r="9" fill="${c.hair}"/>`}[k];
+ const front={defne:`<path d="M39 50c4-16 14-20 21-20s17 4 21 20c-8-8-14-10-21-10s-13 2-21 10z" fill="${c.hair}"/>`,nil:`<g stroke="#2a2a2a" stroke-width="2.2" fill="none"><circle cx="51" cy="59" r="7"/><circle cx="69" cy="59" r="7"/><path d="M58 59h4"/></g>`}[k]||'';
+ const acc={defne:`<path d="M42 92q-2 16 10 18M78 92q2 16-10 18" stroke="#cfd6d6" stroke-width="3" fill="none"/><circle cx="60" cy="112" r="5" fill="#cfd6d6"/><rect x="54" y="96" width="12" height="12" rx="2" fill="#fff"/><path d="M60 98v8M56 102h8" stroke="#c0392b" stroke-width="2.5"/>`,nil:`<rect x="70" y="98" width="20" height="14" rx="3" fill="#e9d9a6"/><path d="M73 104h14M73 108h9" stroke="#8a7a4c" stroke-width="1.5"/>`,kerem:`<rect x="44" y="100" width="32" height="6" rx="2" fill="#ffcf4a"/>`,ozan:''}[k];
+ return `<svg class="av" viewBox="0 0 120 120"><defs><clipPath id="c${id}"><circle cx="60" cy="60" r="58"/></clipPath></defs><g clip-path="url(#c${id})"><rect width="120" height="120" fill="${c.bg}"/><circle cx="60" cy="130" r="60" fill="#00000022"/>${k==='defne'?hair:''}<path d="M12 122c4-30 24-40 48-40s44 10 48 40z" fill="${c.suit}"/><path d="M18 108h84v6H18z" fill="#ffcf4a" opacity=".85"/><path d="M52 72h16v14q-8 6-16 0z" fill="${c.skin}" style="filter:brightness(.88)"/><ellipse cx="60" cy="58" rx="21" ry="24" fill="${c.skin}"/><ellipse cx="39" cy="60" rx="4" ry="6" fill="${c.skin}"/><ellipse cx="81" cy="60" rx="4" ry="6" fill="${c.skin}"/>${k!=='defne'?hair:''}${front}<circle cx="51" cy="59" r="2.6" fill="#1b1b1b"/><circle cx="69" cy="59" r="2.6" fill="#1b1b1b"/><path d="M46 51q5-3 10 0M64 51q5-3 10 0" stroke="${c.hair}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M53 70q7 6 14 0" stroke="#7a3b2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>${k==='kerem'?`<path d="M50 66q10 4 20 0" stroke="${c.hair}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}${acc}</g></svg>`}
+function scene(kind){const sky=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2024"/><stop offset="1" stop-color="#1d4a4c"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ffcf4a" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf4a" stop-opacity="0"/></radialGradient></defs><rect width="360" height="200" fill="url(#sk)"/>${[[30,20],[80,40],[140,15],[220,30],[300,18],[330,50],[260,60],[110,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#fff" opacity=".7"/>`).join('')}<circle cx="300" cy="40" r="16" fill="#f4efe4" opacity=".9"/><circle cx="306" cy="36" r="14" fill="#0f2a2e"/>`;
+ const ground=`<path d="M0 170q90-14 180 0t180 0v30H0z" fill="#0a1a1c"/>`;
+ const S2={
+ kule:`<path d="M0 160q60-30 120-10t120-5 120 5v50H0z" fill="#163638"/><rect x="150" y="50" width="60" height="130" fill="#203c40"/><rect x="156" y="56" width="48" height="124" fill="#2a4a4e"/><path d="M142 52l38-34 38 34z" fill="#ff6b2c"/><circle cx="180" cy="86" r="17" fill="#f4efe4"/><path d="M180 86v-11M180 86l8 4" stroke="#14262a" stroke-width="3" stroke-linecap="round"/><rect x="170" y="120" width="20" height="26" rx="10" fill="#ffcf4a"/><circle cx="180" cy="132" r="40" fill="url(#gl)" opacity=".5"/>`,
+ kar:`<path d="M-10 180L90 60l60 60 50-80 90 100 80-40v100z" fill="#2a5054"/><path d="M90 60l24 28-14-4-10 12-12-12-12 6zM200 40l26 30-14-2-12 10-10-10-16 4z" fill="#f4efe4"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*47)%360}" cy="${(i*29)%180}" r="${1+i%2}" fill="#fff" opacity=".7"/>`).join('')}<rect x="130" y="148" width="70" height="26" rx="6" fill="#ffcf4a"/><rect x="136" y="152" width="14" height="10" fill="#14262a"/><rect x="154" y="152" width="14" height="10" fill="#14262a"/><rect x="172" y="152" width="14" height="10" fill="#14262a"/><circle cx="146" cy="176" r="6" fill="#111"/><circle cx="186" cy="176" r="6" fill="#111"/>`,
+ sel:`<rect x="120" y="90" width="90" height="70" fill="#2a4a4e"/><path d="M110 92l55-40 55 40z" fill="#ff6b2c"/><circle cx="160" cy="58" r="5" fill="#f4efe4"/><rect x="157" y="62" width="6" height="12" fill="#f4efe4"/><rect x="140" y="110" width="18" height="16" fill="#ffcf4a"/><path d="M0 140q30-10 60 0t60 0 60 0 60 0 60 0 60 0v60H0z" fill="#2f6f74" opacity=".95"/><path d="M0 154q30-8 60 0t60 0 60 0 60 0 60 0 60 0" stroke="#7cc7b2" stroke-width="2" fill="none"/><path d="M250 150h70l-10 14h-50z" fill="#ff6b2c"/><circle cx="278" cy="142" r="6" fill="#f4efe4"/>`,
+ magara:`<path d="M0 200V60q60-40 180-40t180 40v140z" fill="#0f2224"/><path d="M60 200q0-120 120-120t120 120z" fill="#050d0e"/><circle cx="180" cy="150" r="60" fill="url(#gl)" opacity=".55"/><rect x="174" y="140" width="12" height="18" rx="3" fill="#ffcf4a"/><path d="M90 200l30-40 20 40zM230 200l25-30 30 30z" fill="#1d3c3f"/>`,
+ teleferik:`<path d="M-10 190L80 90l70 60 60-90 160 130v10z" fill="#24484c"/><path d="M0 40L360 110" stroke="#cfd6d6" stroke-width="2"/><path d="M190 77v24" stroke="#cfd6d6" stroke-width="2"/><rect x="164" y="100" width="52" height="40" rx="8" fill="#ff6b2c"/><rect x="170" y="106" width="40" height="18" rx="3" fill="#ffcf4a"/><circle cx="180" cy="116" r="4" fill="#14262a"/><circle cx="196" cy="116" r="4" fill="#14262a"/>`,
+ asansor:`<rect x="100" y="20" width="160" height="170" fill="#203c40"/>${Array.from({length:24},(_,i)=>`<rect x="${112+(i%6)*24}" y="${32+Math.floor(i/6)*36}" width="14" height="20" fill="${i%5===1?'#ffcf4a':'#2a4a4e'}"/>`).join('')}<rect x="164" y="20" width="32" height="170" fill="#7cc7b233"/><rect x="166" y="88" width="28" height="34" rx="3" fill="#ff6b2c"/>`,
+ gemi:`<path d="M50 140h260l-30 40H80z" fill="#ff6b2c"/><rect x="80" y="110" width="40" height="30" fill="#2f6f74"/><rect x="122" y="110" width="40" height="30" fill="#ffcf4a"/><rect x="164" y="110" width="40" height="30" fill="#7cc7b2"/><rect x="100" y="80" width="40" height="30" fill="#c8b6ff"/><rect x="240" y="80" width="40" height="60" fill="#f4efe4"/><rect x="248" y="90" width="24" height="10" fill="#14262a"/><path d="M0 170q30-8 60 0t60 0 60 0 60 0 60 0 60 0v30H0z" fill="#2f6f74"/>`,
+ tunel:`<path d="M0 200V0h360v200z" fill="#122a2d"/><path d="M60 200V110q120-100 240 0v90z" fill="#050d0e"/><path d="M150 200l20-80M210 200l-20-80" stroke="#7cc7b2" stroke-width="3"/><rect x="158" y="112" width="44" height="34" rx="6" fill="#2a4a4e"/><circle cx="168" cy="136" r="5" fill="#ffcf4a"/><circle cx="192" cy="136" r="5" fill="#ffcf4a"/><circle cx="180" cy="134" r="46" fill="url(#gl)" opacity=".35"/>`,
+ oda:`<rect width="360" height="200" fill="#16302f"/>${Array.from({length:9},(_,i)=>`<path d="M${i*40} 0v200" stroke="#ffffff08"/>`).join('')}<rect x="130" y="40" width="100" height="150" rx="6" fill="#2a4a4e"/><rect x="138" y="48" width="84" height="134" rx="4" fill="#203c40"/><rect x="238" y="90" width="44" height="60" rx="6" fill="#0b1d20"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${244+c*12}" y="${98+r*14}" width="8" height="10" rx="2" fill="${r===1&&c===1?'#ff6b2c':'#7cc7b2'}"/>`).join('')).join('')}<path d="M162 96q18-20 36 0q-18 14-36 0z" fill="#e9e4da"/><circle cx="172" cy="96" r="3" fill="#14262a"/><circle cx="188" cy="96" r="3" fill="#14262a"/><circle cx="208" cy="120" r="5" fill="#ffcf4a"/>`,
+ labirent:`<rect width="360" height="200" fill="#123331"/>${[[20,40,320,14],[20,40,14,140],[60,80,240,14],[60,80,14,90],[100,120,160,14],[286,80,14,100],[140,160,180,14]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#2f6f4f"/>`).join('')}<circle cx="180" cy="104" r="34" fill="url(#gl)" opacity=".5"/><path d="M168 104q12-14 24 0q-12 10-24 0z" fill="#e9e4da"/>`
+ };return `<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">${sky}${S2[kind]||S2.oda}${kind==='oda'||kind==='labirent'||kind==='tunel'?'':ground}</svg>`}
+const IC={back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',heart:c=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="${c?'#ff5d6c':'#ffffff22'}"/></svg>`,lock:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',bulb:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3z"/></svg>'};
+const st=n=>`<span class="st">${'★'.repeat(n)}${'<span style="opacity:.25">★</span>'.repeat(3-n)}</span>`;
+
+/* ---------- EKRANLAR ---------- */
+const app=document.getElementById('app');
+let VIEW={},PL_=null,TIMER=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(v){VIEW=v;if(TIMER&&v.s!=='play'){clearInterval(TIMER);TIMER=null}if(v.s!=='play')TTS.stop();render();window.scrollTo(0,0)}
+function render(){const v=VIEW;app.innerHTML=({home,team,map,unit,play,result,settings}[v.s]||home)(v);if(v.s==='play')bindPlay()}
+function home(){const r=rank();return `<div class="hero">${scene('oda')}</div>
+ <div class="crew">${['kerem','defne','ozan','nil'].map(k=>`<div>${avatar(k)}</div>`).join('')}</div>
+ <h1 class="title">Akıl <b>Odaları</b></h1><div class="sub">Matematik Kurtarma Ekibi · 5–8. sınıf</div>
+ <div class="stack"><button class="btn" data-a="map">${S.seen?'Göreve devam et':'Göreve başla'}</button>
+ <div class="row"><button class="btn gh sm" data-a="team">Ekibi tanı</button><button class="btn gh sm" data-a="settings">Ayarlar</button></div></div>
+ <div class="card rank"><div style="width:58px">${avatar('kerem')}</div><div style="flex:1"><small>${S.name?esc(S.name)+' · ':''}Rütbe</small><div class="n">${r.n}</div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(r.p*100)}%"></i></div><small>${S.xp} puan${r.nx?` · sonraki rütbe ${r.nx}`:''} · ${totalStars()} yıldız</small></div></div>`}
+function team(){return `<div class="top"><button class="ib" data-a="home" aria-label="Geri">${IC.back}</button><div class="t">Kurtarma ekibi</div></div>
+ <div class="say"><div>${avatar('kerem')}</div><div class="bub"><div class="who">Kerem<button class="speak" data-a="sayp">${IC.spk}Dinle</button></div>${PROLOG}</div></div>
+ <div class="stack">${['kerem','defne','ozan','nil','kilitci'].map(k=>`<div class="card tm"><div>${avatar(k)}</div><div><h3>${TEAM[k].ad}</h3><span class="chip">${TEAM[k].rol}</span><p>${TEAM[k].bio}</p><button class="speak" data-a="voice" data-k="${k}">${IC.spk}Sesini dinle</button></div></div>`).join('')}</div>`}
+function map(){const g=S.grade;const se=SEASON[g];return `<div class="top"><button class="ib" data-a="home" aria-label="Ana sayfa">${IC.back}</button><div class="t">${rank().n} · ${S.xp} puan</div><button class="ib" data-a="settings" aria-label="Ayarlar">${IC.gear}</button></div>
+ <div class="tabs">${[5,6,7,8].map(x=>`<button class="${x===g?'on':''}" data-a="grade" data-g="${x}">${x}. sınıf</button>`).join('')}</div>
+ <div class="season"><small>${se.s} · 60 bölüm</small><h2>${se.t}</h2></div>
+ ${U[g].map((u,i)=>{const op=open(g,i,0);const dn=unitDone(g,i);return `<button class="unit ${dn?'done':''} ${op?'':'lock'}" data-a="${op?'unit':'locked'}" data-u="${i}"><div class="no">${op?i+1:IC.lock}</div><div><h3>${u.t}</h3><div class="ds">${u.k}</div><div class="dots">${[0,1,2,3,4,5].map(l=>`<i class="s${stars(g,i,l)}"></i>`).join('')}</div><span class="chip" style="margin-top:8px">${u.th}</span></div></button>`}).join('')}
+ <p class="mut" style="font-size:13px;margin-top:14px">Her sınıfın ilk görevi açıktır; diğer görevler sırayla açılır. Öğretmen modunda tüm bölümler açılır.</p>`}
+function unit(v){const g=S.grade,ui=v.u,u=U[g][ui];const dn=unitDone(g,ui);return `<div class="top"><button class="ib" data-a="map" aria-label="Geri">${IC.back}</button><div class="t">${g}. sınıf · Görev ${ui+1}</div></div>
+ <div class="scene">${scene(u.sc)}<div class="lbl"><span class="chip">${u.k}</span><h2>${u.t}</h2></div></div>
+ <div class="say"><div>${avatar(u.n)}</div><div class="bub"><div class="who">${TEAM[u.n].ad}<button class="speak" data-a="sayu">${IC.spk}Dinle</button></div>${u.in}</div></div>
+ ${dn?`<div class="say"><div>${avatar('defne')}</div><div class="bub" style="background:#14432f"><div class="who">Kurtarıldı<button class="speak" data-a="sayo">${IC.spk}Dinle</button></div>${u.out}</div></div>`:''}
+ <div class="lv">${LV.map((L,l)=>{const op=open(g,ui,l);return `<button class="${op?'':'lock'} ${L.fin?'fin':''}" data-a="${op?'brief':'locked'}" data-l="${l}"><b>${op?l+1:IC.lock}</b><span>${L.ad}</span>${st(stars(g,ui,l))}</button>`}).join('')}</div>
+ <div class="hint">${IC.bulb} <b>Hatırlatma:</b> ${HINT[u.g]}</div>
+ ${v.brief!=null?brief(g,ui,v.brief):''}`}
+function brief(g,ui,l){const L=LV[l],u=U[g][ui];return `<div class="sheet" data-a="closebrief"><div data-stop="1"><small>${u.t} · Bölüm ${l+1}/6</small><h2 style="font-size:28px;margin:4px 0 8px">${L.ad}</h2>
+ <div class="say"><div>${avatar(u.n)}</div><div class="bub"><div class="who">${TEAM[u.n].ad}</div>${LINE[l](u)}</div></div>
+ <div class="rules"><div><b>${L.n}</b>kilit</div><div><b>${L.total?Math.round(L.total/60)+' dk':L.per+' sn'}</b>${L.total?'toplam süre':'her kilit'}</div><div><b>${L.can}</b>hata hakkı</div></div>
+ ${L.seri?`<p class="mut" style="margin:0 0 12px">Geçmek için en az ${L.seri} doğruyu üst üste yapmalısın.</p>`:''}
+ <button class="btn" data-a="start" data-l="${l}" style="width:100%">Göreve gir</button></div></div>`}
+function settings(){const sw=(k,t,d)=>`<div class="set"><div><b>${t}</b><p>${d}</p></div><button class="sw ${S[k]?'on':''}" data-a="tog" data-k="${k}" aria-label="${t}"></button></div>`;
+ return `<div class="top"><button class="ib" data-a="home" aria-label="Geri">${IC.back}</button><div class="t">Ayarlar</div></div>
+ <div class="card"><label for="nm"><b>Kurtarıcı adın</b></label><input id="nm" class="nm" maxlength="20" value="${esc(S.name)}" placeholder="Adını yaz" style="margin-top:8px"></div>
+ ${sw('snd','Ses ve seslendirme','Hikâyeler ve karakterler sesli okunur, efektler çalar.')}
+ ${sw('read','Soruları sesli oku','Her yeni soru açıldığında otomatik okunur.')}
+ ${sw('tch','Öğretmen modu','Tüm sınıflar ve bölümler açılır. Sınıfta tahtaya yansıtırken kullanışlı.')}
+ <div class="set"><div><b>İlerlemeyi sıfırla</b><p>Yıldızlar ve puanlar silinir.</p></div><button class="btn gh sm" data-a="reset">${VIEW.cf?'Emin misin? Tekrar dokun':'Sıfırla'}</button></div>`}
+
+/* ---------- OYUN ---------- */
+function newLevel(g,ui,l){const L=LV[l],u=U[g][ui];const qs=[],seen=new Set();for(let i=0;i<L.n;i++){const d=Math.min(10,Math.round(L.d[0]+i*(L.d[1]-L.d[0])/Math.max(1,L.n-1)));let q;for(let t=0;t<12;t++){const gs=G[u.g];const ix=Math.min(gs.length-1,Math.max(0,Math.floor((d-1)/10*gs.length)+R(-1,0)));try{q=gs[ix](d)}catch(e){q=null}if(q&&!seen.has(q.q))break}seen.add(q.q);q.d=d;qs.push(q)}
+ PL_={g,ui,l,L,u,qs,i:0,ok:0,bad:0,can:L.can,streak:0,maxS:0,xp:0,inp:'',tq:L.per||0,tt:L.total||0,fb:null,hint:false,picked:null}}
+function play(){const p=PL_,q=p.qs[p.i],L=p.L;const isMC=q.ans.t==='mc';const tmax=L.total||L.per,tl=L.total?p.tt:p.tq;
+ return `<div class="hud"><button class="ib" data-a="quit" aria-label="Görevden çık">${IC.x}</button><div class="t">${p.u.t}<br><small>Kilit ${p.i+1}/${L.n}${L.seri?` · seri ${p.streak}/${L.seri}`:''}</small></div><div class="hearts">${Array.from({length:L.can},(_,k)=>IC.heart(k<p.can)).join('')}</div></div>
+ <div class="timer" id="tm"><div class="lb"><span>${L.total?DZ[p.u.dz].b:'Kilit süresi'}</span><span id="tml">${Math.ceil(tl)} sn</span></div><div class="bar"><i id="tmb" style="width:${tl/tmax*100}%"></i></div></div>
+ <div class="q"><div class="tag"><span>KİLİT ${p.i+1} · ZORLUK ${q.d}/10</span><button class="speak" data-a="sayq">${IC.spk}Oku</button></div>${q.q}</div>
+ ${isMC?`<div class="mc">${q.ans.opts.map((o,k)=>`<button data-a="mc" data-k="${k}" class="${p.fb?(o===q.ans.a?'ok':p.picked===k?'no':''):''}"><i>${'ABCD'[k]}</i><span>${o}</span></button>`).join('')}</div>`:
+ `<div class="ans"><div class="in ${p.inp?'':'e'}" id="inp">${p.inp?esc(p.inp):'Cevabını yaz'}</div></div>
+ <div class="kp">${['1','2','3','⌫','4','5','6','/','7','8','9',',','−','0'].map(k=>`<button class="${'⌫/,−'.includes(k)?'op':''}" data-a="key" data-k="${k}" aria-label="${k==='⌫'?'Sil':k}">${k}</button>`).join('')}<button class="go" data-a="check">Kilidi aç</button></div>`}
+ <div class="tools"><button class="speak" data-a="hint">${IC.bulb} İpucu</button><small>${p.xp} puan</small></div>
+ ${p.hint?`<div class="hint">${HINT[p.u.g]}</div>`:''}
+ ${p.fb?`<div class="fb ${p.fb.ok?'ok':'no'}"><h3>${p.fb.ok?'Kilit açıldı!':p.fb.to?'Süre doldu':'Panel reddetti'}</h3><p>${p.fb.ok?pick(['Harika iş.','Tam isabet.','Kapı tık diye açıldı.','Ekip seninle gurur duyuyor.']):`Doğru cevap: <b>${ansText(q)}</b>`}</p><button class="btn" data-a="next" style="width:100%">Devam</button></div>`:''}`}
+function ansText(q){const a=q.ans;return a.t==='num'?fmt(a.v):a.t==='frac'?FS(a.n,a.d):a.a}
+function parseIn(s){s=s.replace(/−/g,'-');if(!s)return null;if(s.includes('/')){const[a,b]=s.split('/');const n=pnum(a),d=pnum(b);if(n===null||d===null||d===0)return null;return n/d}return pnum(s)}
+function pnum(s){if(!/^-?\d+(,\d+)?$/.test(s))return null;return parseFloat(s.replace(',','.'))}
+function bindPlay(){if(S.read&&PL_&&!PL_.fb&&!PL_.readDone){PL_.readDone=true;TTS.say(speakable(PL_.qs[PL_.i].q),'nil')}}
+function startTimer(){clearInterval(TIMER);TIMER=setInterval(()=>{const p=PL_;if(!p||p.fb||VIEW.s!=='play')return;if(p.L.total){p.tt-=.1;if(p.tt<=0){p.tt=0;finish();return}}else{p.tq-=.1;if(p.tq<=0){p.tq=0;answer(false,true);return}}const tl=p.L.total?p.tt:p.tq,tm=p.L.total||p.L.per;const b=document.getElementById('tmb'),lb=document.getElementById('tml'),w=document.getElementById('tm');if(b){b.style.width=(tl/tm*100)+'%';lb.textContent=Math.ceil(tl)+' sn';w.classList.toggle('low',tl/tm<.25)}},100)}
+function answer(ok,to){const p=PL_,q=p.qs[p.i];if(p.fb)return;if(ok){p.ok++;p.streak++;p.maxS=Math.max(p.maxS,p.streak);const tl=p.L.total?0:Math.round(p.tq/3);p.xp+=10+q.d*3+tl;beep('ok')}else{p.bad++;p.can--;p.streak=0;beep('no');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}p.fb={ok,to};render();if(!ok&&S.snd)TTS.say('Doğru cevap '+speakable(ansText(q)),'ozan')}
+function check(){const p=PL_,q=p.qs[p.i];const v=parseIn(p.inp);if(v===null){const e=document.getElementById('inp');if(e){e.classList.remove('sh');void e.offsetWidth;e.classList.add('sh')}return}const a=q.ans;const ok=a.t==='num'?Math.abs(v-a.v)<1e-6:Math.abs(v-a.n/a.d)<1e-9;answer(ok)}
+function next(){const p=PL_;if(p.can<=0||p.i>=p.L.n-1)return finish();p.i++;p.inp='';p.fb=null;p.hint=false;p.picked=null;p.readDone=false;if(!p.L.total)p.tq=p.L.per;render()}
+function finish(){clearInterval(TIMER);TIMER=null;const p=PL_,L=p.L;const need=Math.ceil(L.n*.6);const pass=p.can>0&&p.ok>=need&&(!L.seri||p.maxS>=L.seri);const miss=L.n-p.ok;const s=pass?(miss===0?3:miss<=1?2:1):0;const id=lid(p.g,p.ui,p.l);const prev=S.st[id]||0;if(s>prev)S.st[id]=s;S.xp+=pass?p.xp+s*15:Math.round(p.xp/3);save();go({s:'result',pass,sr:s,need});if(pass){beep('win');TTS.say(L.fin?p.u.out:pick(['Kapı açıldı, ilerliyoruz.','Güzel iş çaylak, sıradaki kilide geçelim.','Tam zamanında! Devam.']),L.fin?p.u.n:'kerem')}else TTS.say('Panel kilitlendi ama pes etmek yok. Hatırlatmayı bir daha oku, yeniden deneyelim.','kerem')}
+function result(v){const p=PL_,L=p.L,u=p.u;const nextOpen=p.l<5?open(p.g,p.ui,p.l+1):p.ui<9&&open(p.g,p.ui+1,0);
+ return `<div class="res"><small>${u.t} · ${L.ad}</small><br><div class="stamp ${v.pass?'ok':'no'}">${v.pass?(L.fin?'KURTARILDI':'KAPI AÇILDI'):'PANEL KİLİTLENDİ'}</div>
+ <div class="bigst">${'★'.repeat(v.sr)}<span class="off">${'★'.repeat(3-v.sr)}</span></div></div>
+ <div class="kv"><div><b>${p.ok}/${L.n}</b>doğru</div><div><b>${p.maxS}</b>en uzun seri</div><div><b>+${v.pass?p.xp+v.sr*15:Math.round(p.xp/3)}</b>puan</div></div>
+ ${L.fin&&v.pass?`<div class="scene">${scene(u.sc)}</div><div class="say"><div>${avatar(u.n)}</div><div class="bub" style="background:#14432f"><div class="who">${TEAM[u.n].ad}</div>${u.out}</div></div>`:
+ `<div class="say"><div>${avatar('kerem')}</div><div class="bub"><div class="who">Kerem</div>${v.pass?'Kapı açıldı, ilerliyoruz. Bir sonraki kilit seni bekliyor.':`Geçmek için en az ${v.need} doğru${L.seri?` ve ${L.seri}'lü bir seri`:''} gerekiyordu. Hatırlatmayı oku ve tekrar dene; her denemede sorular değişir.`}</div></div>`}
+ <div class="stack" style="margin-top:12px">${v.pass&&nextOpen?`<button class="btn" data-a="nextlv">${p.l<5?'Sonraki bölüm':'Sonraki göreve geç'}</button>`:''}<div class="row"><button class="btn gh" data-a="retry">Tekrar dene</button><button class="btn gh" data-a="tounit">Göreve dön</button></div></div>`}
+
+/* ---------- OLAYLAR ---------- */
+const A={
+ home:()=>go({s:'home'}),team:()=>go({s:'team'}),settings:()=>go({s:'settings'}),
+ map:()=>{if(!S.seen){S.seen=1;save();go({s:'team'});TTS.say(PROLOG,'kerem');return}go({s:'map'})},
+ grade:d=>{S.grade=+d.g;save();go({s:'map'})},
+ unit:d=>go({s:'unit',u:+d.u}),
+ locked:()=>{beep('no')},
+ brief:d=>{VIEW.brief=+d.l;render();const u=U[S.grade][VIEW.u];TTS.say(LINE[+d.l](u),u.n)},
+ closebrief:(d,e)=>{if(e.target.closest('[data-stop]'))return;VIEW.brief=null;render()},
+ start:d=>{newLevel(S.grade,VIEW.u,+d.l);go({s:'play',u:VIEW.u});startTimer()},
+ sayp:()=>TTS.say(PROLOG,'kerem'),
+ voice:d=>TTS.say(`Merhaba, ben ${TEAM[d.k].ad}. ${TEAM[d.k].bio}`,d.k),
+ sayu:()=>{const u=U[S.grade][VIEW.u];TTS.say(u.in,u.n)},
+ sayo:()=>{const u=U[S.grade][VIEW.u];TTS.say(u.out,u.n)},
+ sayq:()=>TTS.say(speakable(PL_.qs[PL_.i].q),'nil'),
+ key:d=>{const p=PL_;if(p.fb)return;const k=d.k;if(k==='⌫')p.inp=p.inp.slice(0,-1);else if(k==='−'){p.inp=p.inp.startsWith('−')?p.inp.slice(1):'−'+p.inp}else if(p.inp.length<12){if(k===','&&(/,[^/]*$/.test(p.inp)||!/\d$/.test(p.inp)))return;if(k==='/'&&(p.inp.includes('/')||!/\d$/.test(p.inp)))return;p.inp+=k}beep('k');const e=document.getElementById('inp');if(e){e.textContent=p.inp||'Cevabını yaz';e.classList.toggle('e',!p.inp)}},
+ check:()=>check(),
+ mc:d=>{const p=PL_;if(p.fb)return;const q=p.qs[p.i];p.picked=+d.k;answer(q.ans.opts[+d.k]===q.ans.a)},
+ next:()=>next(),
+ hint:()=>{PL_.hint=!PL_.hint;render();if(PL_.hint)TTS.say(HINT[PL_.u.g],'defne')},
+ quit:()=>{clearInterval(TIMER);TIMER=null;go({s:'unit',u:PL_.ui})},
+ retry:()=>{newLevel(PL_.g,PL_.ui,PL_.l);go({s:'play',u:PL_.ui});startTimer()},
+ tounit:()=>go({s:'unit',u:PL_.ui}),
+ nextlv:()=>{const p=PL_;if(p.l<5){newLevel(p.g,p.ui,p.l+1);go({s:'play',u:p.ui});startTimer()}else go({s:'unit',u:p.ui+1})},
+ tog:d=>{S[d.k]=S[d.k]?0:1;save();if(d.k==='snd'&&!S.snd)TTS.stop();render()},
+ reset:()=>{if(!VIEW.cf){VIEW.cf=1;render();return}const keep={snd:S.snd,name:S.name};S=Object.assign(DEF(),keep);save();go({s:'home'})}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f)f(b.dataset,e)});
+app.addEventListener('input',e=>{if(e.target.id==='nm'){S.name=e.target.value.slice(0,20);save()}});
+document.addEventListener('keydown',e=>{if(VIEW.s!=='play'||!PL_)return;if(PL_.fb){if(e.key==='Enter')next();return}if(PL_.qs[PL_.i].ans.t==='mc'){const k='1234abcd'.indexOf(e.key.toLowerCase());if(k>=0)A.mc({k:k%4});return}const m={Backspace:'⌫','-':'−','.':',',',':',','/':'/'};const k=/^\d$/.test(e.key)?e.key:m[e.key];if(k)A.key({k});else if(e.key==='Enter')check()});
+window.appBack=()=>{const v=VIEW.s;if(v==='home')return false;if(v==='play'){A.quit();return true}if(v==='unit'){if(VIEW.brief!=null){VIEW.brief=null;render();return true}go({s:'map'});return true}if(v==='result'){A.tounit();return true}go({s:v==='map'||v==='team'||v==='settings'?'home':'map'});return true};
+go({s:'home'});
+}
+</script>
+</body>
+</html>
