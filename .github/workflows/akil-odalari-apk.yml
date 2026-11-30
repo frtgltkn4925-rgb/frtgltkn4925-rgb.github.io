@@ -14,6 +14,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      AKIL_KEYSTORE_PASSWORD: ${{ secrets.AKIL_KEYSTORE_PASSWORD }}
     defaults:
       run:
         working-directory: akil-odalari-android
@@ -24,16 +26,41 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - name: APK derle
+
+      - name: İmza anahtarını çöz
+        if: env.AKIL_KEYSTORE_PASSWORD != ''
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+            -in signing/upload-keystore.jks.enc \
+            -out "$RUNNER_TEMP/upload.jks" \
+            -pass env:AKIL_KEYSTORE_PASSWORD
+          echo "AKIL_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+
+      - name: İmzalı APK ve Play Store paketi (AAB)
+        if: env.AKIL_KEYSTORE_PASSWORD != ''
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../AkilOdalari.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../AkilOdalari-PlayStore.aab
+
+      - name: Deneme APK'sı (imza şifresi henüz eklenmemiş)
+        if: env.AKIL_KEYSTORE_PASSWORD == ''
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../AkilOdalari.apk
+
       - name: İndirme sayfasına koy
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: akil-odalari-v1.0.0
-          name: Akıl Odaları 1.0.0
-          body: Telefona kurulabilir deneme sürümü (APK). Play Store için imzalı AAB ayrıca üretilmelidir.
-          files: AkilOdalari.apk
+          tag_name: akil-odalari-v1.0.${{ github.run_number }}
+          name: Akıl Odaları 1.0.${{ github.run_number }}
+          body: |
+            AkilOdalari.apk: telefona doğrudan kurulur.
+            AkilOdalari-PlayStore.aab: Google Play Console'a yüklenecek imzalı paket (yalnızca imza şifresi GitHub'a eklendiyse oluşur).
+          files: |
+            AkilOdalari.apk
+            AkilOdalari-PlayStore.aab
+          fail_on_unmatched_files: false
           make_latest: true
