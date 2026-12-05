@@ -1,0 +1,26 @@
+UYGULAMA ADI (en fazla 30 karakter)
+Akıl Odaları: Matematik
+
+KISA AÇIKLAMA (en fazla 80 karakter)
+5–8. sınıf matematiği sesli kurtarma hikâyeleriyle çözdüren bilmece oyunu
+
+TAM AÇIKLAMA
+Bir asansör katlar arasında durmuş, bir izci grubu mağarada mahsur kalmış, baraj kapakları kilitlenmiş. Kapıları açmanın tek yolu matematik.
+
+Akıl Odaları'nda öğrenci, dört kişilik bir kurtarma ekibine katılır. Ekip lideri Kerem, doktor Defne, kilit uzmanı Ozan ve harita uzmanı Nil ona her görevde eşlik eder. Her kilidin şifresi bir matematik sorusudur; doğru cevap kapıyı açar, ekip bir adım daha yaklaşır. Arka planda ise şehirdeki odaları şifreleyen gizemli Kilitçi'nin hikâyesi ilerler.
+
+Neler var?
+• 5, 6, 7 ve 8. sınıf için toplam 288 bölüm ve 48 kurtarma görevi
+• Türkiye Yüzyılı Maarif Modeli ortaokul matematik öğrenme çıktılarına göre sıralanmış konular; her görevde ilgili kazanım kodları
+• Cevabı tuş takımıyla yazma: tam sayı, ondalık sayı ve kesir girilebilir
+• Her görevde zorlaşan 6 bölüm: ısınma, seri kilit, zamana karşı, hassas panel, çift kilit ve kurtarma anı
+• Sorunun uzunluğuna göre ayarlanan süre
+• Bölüm sonunda yanlış yapılan ve süresi dolan soruların doğru cevaplarıyla listesi, tek dokunuşla tekrar çözme
+• Karakterlere özel seslendirme; isteğe bağlı olarak soruların sesli okunması
+• Her görevde konu hatırlatma kartı
+• Şifreli öğretmen modu: sınıfta tahtaya yansıtırken tüm bölümleri açar
+• İnternetsiz çalışır, reklam yoktur, hiçbir kişisel veri toplanmaz
+
+Sorular her denemede yeniden üretilir, bu yüzden ezberlenemez. Aynı bölüm ikinci kez oynandığında yeni sayılar ve yeni durumlarla karşılaşılır.
+
+Geliştirici: Fırat Gültekin, matematik öğretmeni.

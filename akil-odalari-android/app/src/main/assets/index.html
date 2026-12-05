@@ -136,6 +136,7 @@ small{font-size:13px;color:var(--mut)}
 .sw{width:56px;height:32px;border-radius:99px;background:#ffffff22;position:relative;flex:none}
 .sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .sw.on{background:var(--ok)}.sw.on::after{left:28px}
+.miss{border-top:1px solid #ffffff14;padding:10px 0}.miss:first-of-type{border-top:0}.mq{background:#f4efe4;color:#14262a;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px}.mq small{color:#6b6556}.ma{font-size:15px;color:var(--mut)}.ma b{color:var(--ok)}
 .kzc{font-size:12px;color:var(--sea);margin-top:3px}
 .kz{background:var(--p);border-radius:16px;padding:12px 14px;margin-top:10px}.kz summary{font-weight:700;cursor:pointer;min-height:28px}.kz p{margin:8px 0 0;font-size:14px;color:var(--mut)}.kz b{color:var(--ink)}
 input.nm{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--p2);background:#0a1b1d;color:var(--ink);font:600 17px Rubik,sans-serif;padding:0 14px}
@@ -182,20 +183,20 @@ G.u51=[
  d=>{const u=pick([10,100]);const t=R(5,90)*u;const big=Math.random()<.5;return NUM(`En yakın ${u===10?'onluğa':'yüzlüğe'} yuvarlandığında <b>${fmt(t)}</b> olan <b>en ${big?'büyük':'küçük'}</b> doğal sayı kaçtır?`,big?t+u/2-1:t-u/2)}
 ];
 G.u52=[
- d=>{const m=10**(2+Math.floor(d/3));const a=R(m/10,m),b=R(m/10,m);return NUM(`${fmt(a)} + ${fmt(b)} = ?`,a+b)},
- d=>{const m=10**(2+Math.floor(d/3));let a=R(m/10,m),b=R(m/10,m);if(a<b)[a,b]=[b,a];return NUM(`${fmt(a)} − ${fmt(b)} = ?`,a-b)},
+ d=>{const m=10**Math.min(5,2+Math.floor(d/3));const a=R(m/10,m-1),b=R(m/10,m-1);return NUM(`${fmt(a)} + ${fmt(b)} = ?`,a+b)},
+ d=>{const m=10**Math.min(5,2+Math.floor(d/3));let a=R(m/10,m-1),b=R(m/10,m-1);if(a<b)[a,b]=[b,a];return NUM(`${fmt(a)} − ${fmt(b)} = ?`,a-b)},
  d=>{const a=R(1000,9999),s=a+R(1000,9999);return NUM(`<b>?</b> + ${fmt(a)} = ${fmt(s)}<br><small>? yerine hangi sayı gelmelidir?</small>`,s-a)},
  d=>{const a=R(1001,9999),b=R(1001,9999);return NUM(`${fmt(a)} + ${fmt(b)} toplamını, sayıları <b>en yakın bine</b> yuvarlayarak tahmin ediniz.`,Math.round(a/1000)*1000+Math.round(b/1000)*1000)},
  d=>{const p=R(6,9)*1000+R(0,9)*100,a=R(1,3)*1000+R(1,9)*100,b=R(1,2)*1000+R(0,9)*10;return NUM(`Kurtarma ekibinin deposunda ${fmt(p)} litre içme suyu vardı. Birinci bölgeye ${fmt(a)} litre, ikinci bölgeye ${fmt(b)} litre gönderildi. Depoda kaç litre su kaldı?`,p-a-b)},
  d=>{const t=R(8000,30000),o=R(1000,Math.floor(t/3)),g=R(500,4000);return NUM(`Bir kütüphanede ${fmt(t)} kitap var. Bunlardan ${fmt(o)} tanesi ödünç verildi, ardından ${fmt(g)} yeni kitap bağışlandı. Kütüphanede şimdi kaç kitap var?`,t-o+g)}
 ];
 G.u53=[
- d=>{const a=R(12,d<5?60:99),b=R(d<4?3:12,d<4?9:d<7?60:300);return NUM(`${fmt(a)} × ${fmt(b)} = ?`,a*b)},
+ d=>{const a=R(12,d<5?60:99),b=R(d<4?3:11,d<4?9:d<7?40:99);return NUM(`${fmt(a)} × ${fmt(b)} = ?`,a*b)},
  d=>{const a=R(12,999),k=pick([10,100,1000]);return NUM(`${fmt(a)} × ${fmt(k)} = ?`,a*k)},
- d=>{const b=R(3,d<5?9:24),q=R(d<5?12:20,d<7?120:450);return NUM(`${fmt(b*q)} ÷ ${b} = ?`,q)},
+ d=>{const b=R(3,d<5?9:15),q=R(d<5?12:20,d<7?99:180);return NUM(`${fmt(b*q)} ÷ ${b} = ?`,q)},
  d=>{const b=R(3,12),q=R(10,99),r=R(1,b-1);return NUM(`${fmt(b*q+r)} ÷ ${b} işleminde <b>kalan</b> kaçtır?`,r)},
  d=>{const c=pick([25,30,40,45,50]),n=c*R(3,9)+R(1,c-1);return NUM(`${n} kişi, ${c} kişilik otobüslerle güvenli bölgeye taşınacak. <b>En az</b> kaç otobüs gerekir?`,Math.ceil(n/c))},
- d=>{const k=R(12,48),b=R(6,15),p=R(3,9);return NUM(`Bir yardım kolisinde ${b} şişe su var. ${k} koli hazırlandı. Bir şişe su ${p} TL olduğuna göre kolilerdeki suların toplam değeri kaç TL'dir?`,k*b*p)}
+ d=>{const k=R(4,20),b=pick([6,8,10,12]),p=R(2,5);return NUM(`Bir yardım kolisinde ${b} şişe su var. ${k} koli hazırlandı. Bir şişe su ${p} TL olduğuna göre kolilerdeki suların toplam değeri kaç TL'dir?`,k*b*p)}
 ];
 G.u54=[
  d=>{const a=R(2,20),b=R(2,9),c=R(2,9);return NUM(`${a} + ${b} × ${c} = ?`,a+b*c)},
@@ -298,7 +299,7 @@ G.u66=[
  d=>{const x=R(11,99)/10,k=R(2,9);return NUM(`${fmt(x)} × ${k} = ?`,x*k)},
  d=>{const q=R(2,15),y=R(2,9)/10;return NUM(`${fmt(r6(q*y))} ÷ ${fmt(y)} = ?`,q)},
  d=>{const g=R(2,6);const[a,b]=cop(1,9);return FR(`Bir kampta ${a*g} çocuk ve ${b*g} yetişkin var. Çocuk sayısının yetişkin sayısına oranı kaçtır?<br><small>Kesir olarak yazınız.</small>`,a*g,b*g)},
- d=>{const p=R(105,495)/10,k=R(2,6);return NUM(`Kilogramı ${fmt(p)} TL olan elmadan ${k} kg alan biri kaç TL öder?`,p*k)},
+ d=>{const p=R(21,99)/2,k=R(2,5);return NUM(`Kilogramı ${fmt(p)} TL olan elmadan ${k} kg alan biri kaç TL öder?`,p*k)},
  d=>{const a=R(1,8),b=R(a+1,9),k=R(2,6);return NUM(`${F(a,b)} = ${F(a*k,'x')} ise x kaçtır?`,b*k)}
 ];
 G.u67=[
@@ -830,7 +831,7 @@ function unit(v){const g=S.grade,ui=v.u,u=U[g][ui];const dn=unitDone(g,ui);retur
  ${v.brief!=null?brief(g,ui,v.brief):''}`}
 function brief(g,ui,l){const L=LV[l],u=U[g][ui];return `<div class="sheet" data-a="closebrief"><div data-stop="1"><small>${u.t} · Bölüm ${l+1}/6</small><h2 style="font-size:28px;margin:4px 0 8px">${L.ad}</h2>
  <div class="say"><div>${avatar(u.n)}</div><div class="bub"><div class="who">${TEAM[u.n].ad}</div>${LINE[l](u)}</div></div>
- <div class="rules"><div><b>${L.n}</b>kilit</div><div><b>${L.total?Math.round(L.total/60)+' dk':L.per+' sn'}</b>${L.total?'toplam süre':'her kilit'}</div><div><b>${L.can}</b>hata hakkı</div></div>
+ <div class="rules"><div><b>${L.n}</b>kilit</div><div><b>${L.total?'Ortak':'40–120 sn'}</b>${L.total?'süre (sorulara göre)':'sorunun uzunluğuna göre'}</div><div><b>${L.can}</b>hata hakkı</div></div>
  ${L.seri?`<p class="mut" style="margin:0 0 12px">Geçmek için en az ${L.seri} doğruyu üst üste yapmalısın.</p>`:''}
  <button class="btn" data-a="start" data-l="${l}" style="width:100%">Göreve gir</button></div></div>`}
 function settings(){const sw=(k,t,d)=>`<div class="set"><div><b>${t}</b><p>${d}</p></div><button class="sw ${S[k]?'on':''}" data-a="tog" data-k="${k}" aria-label="${t}"></button></div>`;
@@ -843,9 +844,9 @@ function settings(){const sw=(k,t,d)=>`<div class="set"><div><b>${t}</b><p>${d}<
 function pwSheet(){const cr=VIEW.pw!=='enter';return `<div class="sheet"><div><h2 style="font-size:26px;margin-bottom:6px">${cr?'Öğretmen şifresi oluştur':'Öğretmen şifresi'}</h2><p class="mut" style="margin:0 0 12px">${cr?'Kendi şifreni belirle. Şifre yalnızca bu cihazda saklanır ve öğretmen modunu her açışında sorulur.':'Öğretmen modunu açmak için şifreni gir.'}</p><input id="pw1" class="nm" type="password" placeholder="Şifre" autocomplete="off">${cr?'<input id="pw2" class="nm" type="password" placeholder="Şifre (tekrar)" style="margin-top:8px" autocomplete="off">':''}<p id="pwm" style="color:var(--bad);min-height:22px;margin:8px 0"></p><div class="row"><button class="btn gh" data-a="pwcancel">Vazgeç</button><button class="btn" data-a="pwok">${cr?'Kaydet ve aç':'Aç'}</button></div>${cr?'':'<p class="mut" style="font-size:13px;margin-top:12px">Şifreni unuttuysan "İlerlemeyi sıfırla" ile şifre de silinir, sonra yenisini oluşturabilirsin.</p>'}</div></div>`}
 
 /* ---------- OYUN ---------- */
-function newLevel(g,ui,l){const L=LV[l],u=U[g][ui];const qs=[],seen=new Set();for(let i=0;i<L.n;i++){const d=Math.min(10,Math.round(L.d[0]+i*(L.d[1]-L.d[0])/Math.max(1,L.n-1)));let q;for(let t=0;t<12;t++){const gs=u.gs;const ix=Math.min(gs.length-1,Math.max(0,Math.floor((d-1)/10*gs.length)+R(-1,0)));try{q=gs[ix](d)}catch(e){q=null}if(q&&!seen.has(q.q))break}seen.add(q.q);q.d=d;qs.push(q)}
- PL_={g,ui,l,L,u,qs,i:0,ok:0,bad:0,can:L.can,streak:0,maxS:0,xp:0,inp:'',tq:L.per||0,tt:L.total||0,fb:null,hint:false,picked:null}}
-function play(){const p=PL_,q=p.qs[p.i],L=p.L;const isMC=q.ans.t==='mc';const tmax=L.total||L.per,tl=L.total?p.tt:p.tq;
+function newLevel(g,ui,l){const L=LV[l],u=U[g][ui];const qs=[],seen=new Set();for(let i=0;i<L.n;i++){const d=Math.min(10,Math.round(L.d[0]+i*(L.d[1]-L.d[0])/Math.max(1,L.n-1)));let q;for(let t=0;t<12;t++){const gs=u.gs;const ix=Math.min(gs.length-1,Math.max(0,Math.floor((d-1)/10*gs.length)+R(-1,0)));try{q=gs[ix](d)}catch(e){q=null}if(q&&!seen.has(q.q))break}if(/= \?$/.test(q.q.trim()))q.q+='<br><small>İşlemin sonucu kaçtır?</small>';seen.add(q.q);q.d=d;const len=q.q.replace(/<[^>]+>/g,'').length;q.tm=Math.max(40,Math.min(120,Math.round((30+len*0.35+(q.ans.t==='mc'?0:10)+d*2)/5)*5));qs.push(q)}
+ const tt=L.total?Math.round(qs.reduce((a,q)=>a+q.tm,0)*0.85/10)*10:0;PL_={g,ui,l,L,u,qs,i:0,ok:0,bad:0,can:L.can,streak:0,maxS:0,xp:0,inp:'',tq:qs[0].tm,tt,ttMax:tt,fb:null,hint:false,picked:null,st:qs.map(()=>'')}}
+function play(){const p=PL_,q=p.qs[p.i],L=p.L;const isMC=q.ans.t==='mc';const tmax=L.total?p.ttMax:q.tm,tl=L.total?p.tt:p.tq;
  return `<div class="hud"><button class="ib" data-a="quit" aria-label="Görevden çık">${IC.x}</button><div class="t">${p.u.t}<br><small>Kilit ${p.i+1}/${L.n}${L.seri?` · seri ${p.streak}/${L.seri}`:''}</small></div><div class="hearts">${Array.from({length:L.can},(_,k)=>IC.heart(k<p.can)).join('')}</div></div>
  <div class="timer" id="tm"><div class="lb"><span>${L.total?DZ[p.u.dz].b:'Kilit süresi'}</span><span id="tml">${Math.ceil(tl)} sn</span></div><div class="bar"><i id="tmb" style="width:${tl/tmax*100}%"></i></div></div>
  <div class="q"><div class="tag"><span>KİLİT ${p.i+1} · ZORLUK ${q.d}/10</span><button class="speak" data-a="sayq">${IC.spk}Oku</button></div>${q.q}</div>
@@ -855,22 +856,23 @@ function play(){const p=PL_,q=p.qs[p.i],L=p.L;const isMC=q.ans.t==='mc';const tm
  <div class="tools"><button class="speak" data-a="hint">${IC.bulb} İpucu</button><small>${p.xp} puan</small></div>
  ${p.hint?`<div class="hint">${p.u.h}</div>`:''}
  ${p.fb?`<div class="fb ${p.fb.ok?'ok':'no'}"><h3>${p.fb.ok?'Kilit açıldı!':p.fb.to?'Süre doldu':'Panel reddetti'}</h3><p>${p.fb.ok?pick(['Harika iş.','Tam isabet.','Kapı tık diye açıldı.','Ekip seninle gurur duyuyor.']):`Doğru cevap: <b>${ansText(q)}</b>`}</p><button class="btn" data-a="next" style="width:100%">Devam</button></div>`:''}`}
+function missed(p){const m=p.qs.map((q,i)=>({q,s:p.st[i]})).filter(x=>x.s!=='ok');if(!m.length)return '';return `<div class="card" style="margin-top:12px"><h3 style="font-size:18px;margin-bottom:8px">Cevaplanamayan ve yanlış sorular (${m.length})</h3>${m.map(x=>`<div class="miss"><span class="chip" style="color:${x.s==='bad'?'var(--bad)':'var(--acc2)'}">${x.s==='bad'?'Yanlış':x.s==='to'?'Süre doldu':'Cevaplanmadı'}</span><div class="mq">${x.q.q}</div><div class="ma">Doğru cevap: <b>${ansText(x.q)}</b></div></div>`).join('')}</div>`}
 function ansText(q){const a=q.ans;return a.t==='num'?fmt(a.v):a.t==='frac'?FS(a.n,a.d):a.a}
 function parseIn(s){s=s.replace(/−/g,'-');if(!s)return null;if(s.includes('/')){const[a,b]=s.split('/');const n=pnum(a),d=pnum(b);if(n===null||d===null||d===0)return null;return n/d}return pnum(s)}
 function pnum(s){if(!/^-?\d+(,\d+)?$/.test(s))return null;return parseFloat(s.replace(',','.'))}
 function bindPlay(){if(S.read&&PL_&&!PL_.fb&&!PL_.readDone){PL_.readDone=true;TTS.say(speakable(PL_.qs[PL_.i].q),'nil')}}
-function startTimer(){clearInterval(TIMER);TIMER=setInterval(()=>{const p=PL_;if(!p||p.fb||VIEW.s!=='play')return;if(p.L.total){p.tt-=.1;if(p.tt<=0){p.tt=0;finish();return}}else{p.tq-=.1;if(p.tq<=0){p.tq=0;answer(false,true);return}}const tl=p.L.total?p.tt:p.tq,tm=p.L.total||p.L.per;const b=document.getElementById('tmb'),lb=document.getElementById('tml'),w=document.getElementById('tm');if(b){b.style.width=(tl/tm*100)+'%';lb.textContent=Math.ceil(tl)+' sn';w.classList.toggle('low',tl/tm<.25)}},100)}
-function answer(ok,to){const p=PL_,q=p.qs[p.i];if(p.fb)return;if(ok){p.ok++;p.streak++;p.maxS=Math.max(p.maxS,p.streak);const tl=p.L.total?0:Math.round(p.tq/3);p.xp+=10+q.d*3+tl;beep('ok')}else{p.bad++;p.can--;p.streak=0;beep('no');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}p.fb={ok,to};render();if(!ok&&S.snd)TTS.say('Doğru cevap '+speakable(ansText(q)),'ozan')}
+function startTimer(){clearInterval(TIMER);TIMER=setInterval(()=>{const p=PL_;if(!p||p.fb||VIEW.s!=='play')return;if(p.L.total){p.tt-=.1;if(p.tt<=0){p.tt=0;finish();return}}else{p.tq-=.1;if(p.tq<=0){p.tq=0;answer(false,true);return}}const tl=p.L.total?p.tt:p.tq,tm=p.L.total?p.ttMax:p.qs[p.i].tm;const b=document.getElementById('tmb'),lb=document.getElementById('tml'),w=document.getElementById('tm');if(b){b.style.width=(tl/tm*100)+'%';lb.textContent=Math.ceil(tl)+' sn';w.classList.toggle('low',tl/tm<.25)}},100)}
+function answer(ok,to){const p=PL_,q=p.qs[p.i];if(p.fb)return;if(ok){p.ok++;p.streak++;p.maxS=Math.max(p.maxS,p.streak);const tl=p.L.total?0:Math.round(p.tq/3);p.xp+=10+q.d*3+tl;beep('ok')}else{p.bad++;p.can--;p.streak=0;beep('no');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}p.st[p.i]=ok?'ok':to?'to':'bad';p.fb={ok,to};render();if(!ok&&S.snd)TTS.say('Doğru cevap '+speakable(ansText(q)),'ozan')}
 function check(){const p=PL_,q=p.qs[p.i];const v=parseIn(p.inp);if(v===null){const e=document.getElementById('inp');if(e){e.classList.remove('sh');void e.offsetWidth;e.classList.add('sh')}return}const a=q.ans;const ok=a.t==='num'?Math.abs(v-a.v)<1e-6:Math.abs(v-a.n/a.d)<1e-9;answer(ok)}
-function next(){const p=PL_;if(p.can<=0||p.i>=p.L.n-1)return finish();p.i++;p.inp='';p.fb=null;p.hint=false;p.picked=null;p.readDone=false;if(!p.L.total)p.tq=p.L.per;render()}
-function finish(){clearInterval(TIMER);TIMER=null;const p=PL_,L=p.L;const need=Math.ceil(L.n*.6);const pass=p.can>0&&p.ok>=need&&(!L.seri||p.maxS>=L.seri);const miss=L.n-p.ok;const s=pass?(miss===0?3:miss<=1?2:1):0;const id=lid(p.g,p.ui,p.l);const prev=S.st[id]||0;if(s>prev)S.st[id]=s;S.xp+=pass?p.xp+s*15:Math.round(p.xp/3);save();go({s:'result',pass,sr:s,need});if(pass){beep('win');TTS.say(L.fin?p.u.out:pick(['Kapı açıldı, ilerliyoruz.','Güzel iş çaylak, sıradaki kilide geçelim.','Tam zamanında! Devam.']),L.fin?p.u.n:'kerem')}else TTS.say('Panel kilitlendi ama pes etmek yok. Hatırlatmayı bir daha oku, yeniden deneyelim.','kerem')}
+function next(){const p=PL_;if(p.can<=0||p.i>=p.L.n-1)return finish();p.i++;p.inp='';p.fb=null;p.hint=false;p.picked=null;p.readDone=false;if(!p.L.total)p.tq=p.qs[p.i].tm;render()}
+function finish(){clearInterval(TIMER);TIMER=null;const p=PL_,L=p.L;if(p.prac){go({s:'result',pass:true,sr:0,need:0,prac:true});return}const need=Math.ceil(L.n*.6);const pass=p.can>0&&p.ok>=need&&(!L.seri||p.maxS>=L.seri);const miss=L.n-p.ok;const s=pass?(miss===0?3:miss<=1?2:1):0;const id=lid(p.g,p.ui,p.l);const prev=S.st[id]||0;if(s>prev)S.st[id]=s;S.xp+=pass?p.xp+s*15:Math.round(p.xp/3);save();go({s:'result',pass,sr:s,need});if(pass){beep('win');TTS.say(L.fin?p.u.out:pick(['Kapı açıldı, ilerliyoruz.','Güzel iş çaylak, sıradaki kilide geçelim.','Tam zamanında! Devam.']),L.fin?p.u.n:'kerem')}else TTS.say('Panel kilitlendi ama pes etmek yok. Hatırlatmayı bir daha oku, yeniden deneyelim.','kerem')}
 function result(v){const p=PL_,L=p.L,u=p.u;const nextOpen=p.l<5?open(p.g,p.ui,p.l+1):p.ui<U[p.g].length-1&&open(p.g,p.ui+1,0);
- return `<div class="res"><small>${u.t} · ${L.ad}</small><br><div class="stamp ${v.pass?'ok':'no'}">${v.pass?(L.fin?'KURTARILDI':'KAPI AÇILDI'):'PANEL KİLİTLENDİ'}</div>
+ return `<div class="res"><small>${u.t} · ${L.ad}</small><br><div class="stamp ${v.pass?'ok':'no'}">${v.prac?'TEKRAR BİTTİ':v.pass?(L.fin?'KURTARILDI':'KAPI AÇILDI'):'PANEL KİLİTLENDİ'}</div>
  <div class="bigst">${'★'.repeat(v.sr)}<span class="off">${'★'.repeat(3-v.sr)}</span></div></div>
  <div class="kv"><div><b>${p.ok}/${L.n}</b>doğru</div><div><b>${p.maxS}</b>en uzun seri</div><div><b>+${v.pass?p.xp+v.sr*15:Math.round(p.xp/3)}</b>puan</div></div>
  ${L.fin&&v.pass?`<div class="scene">${scene(u.sc)}</div><div class="say"><div>${avatar(u.n)}</div><div class="bub" style="background:#14432f"><div class="who">${TEAM[u.n].ad}</div>${u.out}</div></div>`:
  `<div class="say"><div>${avatar('kerem')}</div><div class="bub"><div class="who">Kerem</div>${v.pass?'Kapı açıldı, ilerliyoruz. Bir sonraki kilit seni bekliyor.':`Geçmek için en az ${v.need} doğru${L.seri?` ve ${L.seri}'lü bir seri`:''} gerekiyordu. Hatırlatmayı oku ve tekrar dene; her denemede sorular değişir.`}</div></div>`}
- <div class="stack" style="margin-top:12px">${v.pass&&nextOpen?`<button class="btn" data-a="nextlv">${p.l<5?'Sonraki bölüm':'Sonraki göreve geç'}</button>`:''}<div class="row"><button class="btn gh" data-a="retry">Tekrar dene</button><button class="btn gh" data-a="tounit">Göreve dön</button></div></div>`}
+ ${missed(p)}<div class="stack" style="margin-top:12px">${p.qs.some((q,i)=>p.st[i]!=='ok')?`<button class="btn gh" data-a="redo">Kaçırdığın soruları tekrar çöz</button>`:''}${v.pass&&nextOpen&&!v.prac?`<button class="btn" data-a="nextlv">${p.l<5?'Sonraki bölüm':'Sonraki göreve geç'}</button>`:''}<div class="row"><button class="btn gh" data-a="retry">Tekrar dene</button><button class="btn gh" data-a="tounit">Göreve dön</button></div></div>`}
 
 /* ---------- OLAYLAR ---------- */
 const A={
@@ -895,6 +897,7 @@ const A={
  quit:()=>{clearInterval(TIMER);TIMER=null;go({s:'unit',u:PL_.ui})},
  retry:()=>{newLevel(PL_.g,PL_.ui,PL_.l);go({s:'play',u:PL_.ui});startTimer()},
  tounit:()=>go({s:'unit',u:PL_.ui}),
+ redo:()=>{const p=PL_;const qs=p.qs.filter((q,i)=>p.st[i]!=='ok');const L={ad:'Tekrar turu',n:qs.length,per:1,can:qs.length+1,d:[1,1]};PL_={g:p.g,ui:p.ui,l:p.l,L,u:p.u,qs,i:0,ok:0,bad:0,can:L.can,streak:0,maxS:0,xp:0,inp:'',tq:qs[0].tm,tt:0,ttMax:0,fb:null,hint:false,picked:null,st:qs.map(()=>''),prac:true};go({s:'play',u:p.ui});startTimer()},
  nextlv:()=>{const p=PL_;if(p.l<5){newLevel(p.g,p.ui,p.l+1);go({s:'play',u:p.ui});startTimer()}else go({s:'unit',u:p.ui+1})},
  tog:d=>{S[d.k]=S[d.k]?0:1;save();if(d.k==='snd'&&!S.snd)TTS.stop();render()},
  tch:()=>{if(S.tch){S.tch=0;save();render();return}VIEW.pw=S.tpw?'enter':'create';render();setTimeout(()=>{const e=document.getElementById('pw1');if(e)e.focus()},60)},
